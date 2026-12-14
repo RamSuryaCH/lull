@@ -94,7 +94,12 @@ Never commit the keystore or `keystore.properties`. `.gitignore` excludes them.
 Warm paper, near-black ink and one green that always means "press this". Titles and figures use
 Bricolage Grotesque and running text uses Inter (both SIL OFL, licences in `docs/licenses`).
 Flat shapes only: no glass, glow or 3D. Contrast is checked by a unit test, and a dark variant
-follows the system when you turn it on in Settings. Details are in `docs/DESIGN.md`.
+follows the system when you turn it on in Settings. Details are in `docs/DESIGN_SYSTEM.md`.
+
+## Contributing and AI agents
+
+Read [AGENTS.md](AGENTS.md) first. It holds the project rules and says which skill in `.agents/skills/` to use
+for each kind of change. Third-party skills and their licences are listed in `docs/THIRD_PARTY_SKILLS.md`.
 
 ## Security and privacy
 

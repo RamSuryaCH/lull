@@ -32,6 +32,10 @@ jobs:
         with:
           validate-wrappers: true
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      - name: Validate agent skills and attribution
+        run: python3 scripts/validate_skills.py
+      - name: Debug build
+        run: ./gradlew --no-daemon :app:assembleDebug
       - name: Unit and security tests
         run: ./gradlew --no-daemon :app:testDebugUnitTest
       - name: Android Lint
@@ -67,3 +71,40 @@ jobs:
       - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  semgrep:
+    # Static analysis with Semgrep CE (LGPL-2.1). Rules are fetched from the Semgrep registry.
+    # ERROR-severity findings fail the job; everything else is reported as a warning to triage
+    # into docs/security/SECURITY_AUDIT.md.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Semgrep
+        run: python3 -m pip install --quiet semgrep==1.189.0
+      - name: Scan
+        env:
+          SEMGREP_SEND_METRICS: "off"
+        run: semgrep scan --config p/kotlin --config p/secrets --metrics=off --json -o semgrep.json app/src/main scripts .github
+      - name: Gate on ERROR findings
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("semgrep.json"))
+          errors = 0
+          for r in d["results"]:
+              sev = r["extra"]["severity"]
+              kind = "error" if sev == "ERROR" else "warning"
+              errors += sev == "ERROR"
+              print(f"::{kind} file={r['path']},line={r['start']['line']}::{r['check_id']}: {r['extra']['message'][:200]}")
+          print(f"{len(d['results'])} findings, {errors} at ERROR severity, {len(d.get('errors', []))} scan errors")
+          sys.exit(1 if errors else 0)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: semgrep
+          path: semgrep.json
+          retention-days: 14

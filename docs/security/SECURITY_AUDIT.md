@@ -6,7 +6,7 @@
 | Date | 2026-12-14 |
 | Scope | Source, manifest, Gradle build and dependencies, the signed release APK, dynamic tests on an Android emulator |
 | Method | Manual review against OWASP MASVS v2 control groups and the MASTG; Android Lint; OSV.dev lookups; APK inspection with `aapt2` and `apksigner`; dynamic tests over adb |
-| Not done | MobSF, Semgrep and Gitleaks were not run locally (not installed). Gitleaks runs in CI. No physical-device or OEM testing. No penetration test. This audit is not a MASVS certification |
+| Not done | MobSF and Gitleaks were not run locally (not installed); Gitleaks runs in CI. Semgrep was run locally later (0 findings). No physical-device or OEM testing. No penetration test. This audit is not a MASVS certification |
 
 ## Summary
 
@@ -96,8 +96,10 @@ open hardening items, each with a reason.
 
 - **Fix:** added `ManifestSecurityTest` (6 tests) and `SourceSecurityTest` (6 tests) to the unit
   suite, `scripts/verify-release-apk.sh` (9 checks on the built APK), `scripts/osv-check.py`,
-  `.github/workflows/security.yml` (tests, Lint, release build, APK checks, OSV, Gitleaks; actions
-  pinned to commit SHAs, `contents: read`) and `.github/dependabot.yml`.
+  `.github/workflows/security.yml` (skill validation, debug build, tests, Lint, release build, APK checks,
+  OSV, Gitleaks, Semgrep; actions pinned to commit SHAs, `contents: read`), a manual
+  `emulator-tests.yml`, and `.github/dependabot.yml`. A local Semgrep 1.189.0 run (`p/kotlin`, `p/secrets`)
+  over 83 files found 0 issues.
 - **Retest:** all local checks pass. The APK checker was confirmed to catch a fake unprotected
   exported service. The CI workflow's first GitHub run is recorded in the Actions tab after the push.
 

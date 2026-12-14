@@ -1,0 +1,759 @@
+{
+ "generated": "2026-12-14",
+ "skills": {
+  "build-time-secrets": {
+   "commit": "d29a1f8efad4728fa512711f5cc6bd1e472be5bf",
+   "files": {
+    "LICENSE": {
+     "sha256": "8fc1c4fad90705c49e9c38452df8faa1bc4e9910a9aae09d23e6a0d482854f8b",
+     "upstream": "LICENSE"
+    },
+    "LICENSE-CODE": {
+     "sha256": "88c42836b22984156295781eec85fc3de37991187db963d5a5c175b3c5319c95",
+     "upstream": "LICENSE-CODE"
+    },
+    "LICENSE-DOCS": {
+     "sha256": "2707cfe57027bf1f9ee9a3a15df8a083fe491ef647fa8e2898c9e1b4ae26665d",
+     "upstream": "LICENSE-DOCS"
+    },
+    "SKILL.md": {
+     "sha256": "2fe8a1fdd94eda47d6cb21509732c689e99dce9e0868fd71299e9b856f1491bd",
+     "upstream": ".github/skills/secrets/build-time-secrets/SKILL.md"
+    }
+   },
+   "license": "MIT (code) + CC-BY-4.0 (docs)",
+   "repo": "almasumdev/awesome-mobile-security-agent-skills"
+  },
+  "dependency-scanning": {
+   "commit": "d29a1f8efad4728fa512711f5cc6bd1e472be5bf",
+   "files": {
+    "LICENSE": {
+     "sha256": "8fc1c4fad90705c49e9c38452df8faa1bc4e9910a9aae09d23e6a0d482854f8b",
+     "upstream": "LICENSE"
+    },
+    "LICENSE-CODE": {
+     "sha256": "88c42836b22984156295781eec85fc3de37991187db963d5a5c175b3c5319c95",
+     "upstream": "LICENSE-CODE"
+    },
+    "LICENSE-DOCS": {
+     "sha256": "2707cfe57027bf1f9ee9a3a15df8a083fe491ef647fa8e2898c9e1b4ae26665d",
+     "upstream": "LICENSE-DOCS"
+    },
+    "SKILL.md": {
+     "sha256": "4f14634f1f51c47e163b9c88b92bf17bb8c3a02aee0686df22de98707bdeeb0f",
+     "upstream": ".github/skills/vuln/dependency-scanning/SKILL.md"
+    }
+   },
+   "license": "MIT (code) + CC-BY-4.0 (docs)",
+   "repo": "almasumdev/awesome-mobile-security-agent-skills"
+  },
+  "encrypted-databases": {
+   "commit": "d29a1f8efad4728fa512711f5cc6bd1e472be5bf",
+   "files": {
+    "LICENSE": {
+     "sha256": "8fc1c4fad90705c49e9c38452df8faa1bc4e9910a9aae09d23e6a0d482854f8b",
+     "upstream": "LICENSE"
+    },
+    "LICENSE-CODE": {
+     "sha256": "88c42836b22984156295781eec85fc3de37991187db963d5a5c175b3c5319c95",
+     "upstream": "LICENSE-CODE"
+    },
+    "LICENSE-DOCS": {
+     "sha256": "2707cfe57027bf1f9ee9a3a15df8a083fe491ef647fa8e2898c9e1b4ae26665d",
+     "upstream": "LICENSE-DOCS"
+    },
+    "SKILL.md": {
+     "sha256": "0076d1a4fee2b8229023213da166d11c55637a897474c74d472fe656f09b81e2",
+     "upstream": ".github/skills/storage/encrypted-databases/SKILL.md"
+    }
+   },
+   "license": "MIT (code) + CC-BY-4.0 (docs)",
+   "repo": "almasumdev/awesome-mobile-security-agent-skills"
+  },
+  "keystore-keychain": {
+   "commit": "d29a1f8efad4728fa512711f5cc6bd1e472be5bf",
+   "files": {
+    "LICENSE": {
+     "sha256": "8fc1c4fad90705c49e9c38452df8faa1bc4e9910a9aae09d23e6a0d482854f8b",
+     "upstream": "LICENSE"
+    },
+    "LICENSE-CODE": {
+     "sha256": "88c42836b22984156295781eec85fc3de37991187db963d5a5c175b3c5319c95",
+     "upstream": "LICENSE-CODE"
+    },
+    "LICENSE-DOCS": {
+     "sha256": "2707cfe57027bf1f9ee9a3a15df8a083fe491ef647fa8e2898c9e1b4ae26665d",
+     "upstream": "LICENSE-DOCS"
+    },
+    "SKILL.md": {
+     "sha256": "adcf595551b40de34b8ec680da0eecce71ca2fb53ea9b27dddd8da8764ac7041",
+     "upstream": ".github/skills/storage/keystore-keychain/SKILL.md"
+    }
+   },
+   "license": "MIT (code) + CC-BY-4.0 (docs)",
+   "repo": "almasumdev/awesome-mobile-security-agent-skills"
+  },
+  "mobile-code-review": {
+   "commit": "65d4efd2cd0b081d52101e9708792b944e4ddebb",
+   "files": {
+    "LICENSE.md": {
+     "sha256": "a6ef5f90d5f4d6df60f02545fd1b2c05f7108a690af0f914098ffa0f7025dca1",
+     "upstream": "LICENSE.md"
+    },
+    "SKILL.md": {
+     "sha256": "dd58464283be64ec094b6394e8c98c6b2e4d47d83e951559bc0fc953f44695ba",
+     "upstream": "plugins/code-security-skills/skills/mobile-code-review/SKILL.md"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+     "sha256": "bb8c6c5c80f698f56a17757ce10a2fe7747e486918104b8a48cd0a7c65dcab77",
+     "upstream": "THIRD_PARTY_NOTICES.md"
+    },
+    "data/mastg/MASTG-TEST-0007.md": {
+     "sha256": "8ab97847ac6020f464512fe4daa9f8012a290eb7f38f77a3e863e364f5165f19",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0007.md"
+    },
+    "data/mastg/MASTG-TEST-0011.md": {
+     "sha256": "7947683899983d55ce46bb58518a72d5800188f716d29a8b414f458c56cad923",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0011.md"
+    },
+    "data/mastg/MASTG-TEST-0026.md": {
+     "sha256": "78ea1a627361d2417cd8e2f54974e8cad06be5fb038e52c8daea5871d9dee81f",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0026.md"
+    },
+    "data/mastg/MASTG-TEST-0027.md": {
+     "sha256": "2a6ae4e93400047d1607a4995032c41175721369bf3f40fdfe7b2485204893de",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0027.md"
+    },
+    "data/mastg/MASTG-TEST-0028.md": {
+     "sha256": "f6b7bb2ead5cbb9c07b2e957b63edc71bc7160874acc741e9cfe48d7cdd8ed78",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0028.md"
+    },
+    "data/mastg/MASTG-TEST-0029.md": {
+     "sha256": "c93eaf779189ab78a61c441e069f4ac2dc031c54664cda462b09bf76ebef777e",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0029.md"
+    },
+    "data/mastg/MASTG-TEST-0030.md": {
+     "sha256": "949aaf962a58e4977d18379bfc5a532794de8e7766b4298aa3aee6fb134af56d",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0030.md"
+    },
+    "data/mastg/MASTG-TEST-0031.md": {
+     "sha256": "1c407c7c3ed2e2cdab5d71a3e9b8f727016437d041c1b54f9cc5f156affec2b9",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0031.md"
+    },
+    "data/mastg/MASTG-TEST-0036.md": {
+     "sha256": "3d7a8670112fe80b1c9f3bda99d34a071b4a6d24147d180175f0302572c3a4db",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0036.md"
+    },
+    "data/mastg/MASTG-TEST-0043.md": {
+     "sha256": "778b03c5d8d185b8845c5e493c4bdb777337d967587f585ea4758fd9a1099cce",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0043.md"
+    },
+    "data/mastg/MASTG-TEST-0046.md": {
+     "sha256": "9b439034f0d1c50f082957cc6c9926c5d1350e1fc47cdd26dbf07654d461fcaf",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0046.md"
+    },
+    "data/mastg/MASTG-TEST-0047.md": {
+     "sha256": "5024807197e05084734bce06dd78bd5991bcecfa53f8a966b003044398fb2c0d",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0047.md"
+    },
+    "data/mastg/MASTG-TEST-0048.md": {
+     "sha256": "62680a8d0093bd714001c8be2d213683fbbd567b7eeeb96d19eb8a8733b526b6",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0048.md"
+    },
+    "data/mastg/MASTG-TEST-0049.md": {
+     "sha256": "6ac183ad78e865c81dc62c94e56adfca1fd03bedb39df28ed6e9a3625f758972",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0049.md"
+    },
+    "data/mastg/MASTG-TEST-0051.md": {
+     "sha256": "a40d7da15f9119cd6462d1ca32db0b820bb41abd473394b04d6d2930c955c824",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0051.md"
+    },
+    "data/mastg/MASTG-TEST-0200.md": {
+     "sha256": "30dc552a12d1c19ae487ce5458f73d86790eccf8369c49790af430b1df8a7337",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0200.md"
+    },
+    "data/mastg/MASTG-TEST-0201.md": {
+     "sha256": "ba21f48aeeb2267cc754682487439e173d3c2dc366330a582e94f1c00596bcf0",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0201.md"
+    },
+    "data/mastg/MASTG-TEST-0202.md": {
+     "sha256": "61e8fc6ffd8879f76b9099829cc84638c16ad8c0bfc6a38fe32d0cf34c6d3944",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0202.md"
+    },
+    "data/mastg/MASTG-TEST-0203.md": {
+     "sha256": "ceeec41fc05015ae66002655fc019978de37390f4147d9990af857f7c8eb4b01",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0203.md"
+    },
+    "data/mastg/MASTG-TEST-0204.md": {
+     "sha256": "5398380a39a721994c8b56657f98fcb64244f820f9bedf5693b4dd432cc5cdb2",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0204.md"
+    },
+    "data/mastg/MASTG-TEST-0205.md": {
+     "sha256": "0835e2deb70fe294c357f9339fc01df5f3dbbc1de590fe1ee28dcf3fbb5dc00b",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0205.md"
+    },
+    "data/mastg/MASTG-TEST-0206.md": {
+     "sha256": "7075799c5cb01c0e7f264e220c4a5897e86dd5d7f573ed1586441a68fa3ace46",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0206.md"
+    },
+    "data/mastg/MASTG-TEST-0207.md": {
+     "sha256": "1a2a1b66697cb86c349e0419fa9f410fc95bf50e4a7ee31e964803db66bd23a2",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0207.md"
+    },
+    "data/mastg/MASTG-TEST-0212.md": {
+     "sha256": "0310dba6f0bb914b46d95fd22ca2919b3b080a04df4e513d21a9e1a1b77ab6c7",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0212.md"
+    },
+    "data/mastg/MASTG-TEST-0216.md": {
+     "sha256": "579fe13d9a69bb53a50a91ec15135fb4ca91e8e67f53ac31f14290c8bc210421",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0216.md"
+    },
+    "data/mastg/MASTG-TEST-0217.md": {
+     "sha256": "ebfbf4a42aac1d11a8c103754fea2e5655b0d71103a331b41df2915d537feaca",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0217.md"
+    },
+    "data/mastg/MASTG-TEST-0218.md": {
+     "sha256": "11ce508cb19bffcc90c685022c020270032cfa3c37168826bf5dee75fda6873d",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0218.md"
+    },
+    "data/mastg/MASTG-TEST-0221.md": {
+     "sha256": "60f16dc566b5b7a5c3b8c39c50581196ee3c7dcbdf15fdcf3bdf056b41e898c5",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0221.md"
+    },
+    "data/mastg/MASTG-TEST-0222.md": {
+     "sha256": "43015d30dab0b1217d28455a8e7f32fddf3f72d993779da44d9a1438eac5f969",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0222.md"
+    },
+    "data/mastg/MASTG-TEST-0223.md": {
+     "sha256": "c4834329d3658afb384d1f9329e4a668b3f41e8f48d17bc995b779d3f7b974fb",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0223.md"
+    },
+    "data/mastg/MASTG-TEST-0224.md": {
+     "sha256": "790f6c0f7401f3314146325dfb00f7231aff6027fabef56a8f000b913d61550e",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0224.md"
+    },
+    "data/mastg/MASTG-TEST-0225.md": {
+     "sha256": "e7a7485376216f09f642d4e2b3483a8b163a88523577a1a31607450d70c5f334",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0225.md"
+    },
+    "data/mastg/MASTG-TEST-0226.md": {
+     "sha256": "c832fec7f319f85adda63f12d1c84a2dcba8aeb48700a346f8bcd4bd1caa98b1",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0226.md"
+    },
+    "data/mastg/MASTG-TEST-0227.md": {
+     "sha256": "14804456bca260e3ca0c35fc1b826c95967f51fd3311ee2f2e79de077219105e",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0227.md"
+    },
+    "data/mastg/MASTG-TEST-0231.md": {
+     "sha256": "57685ee42b242e01cafb8a56a8090df85fb7b0f274beaab702436d5d9a6d0514",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0231.md"
+    },
+    "data/mastg/MASTG-TEST-0233.md": {
+     "sha256": "a15bcbe0c51d5364e21c95c2b860371055987b1ca3b396d2de45fc4df37d20b2",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0233.md"
+    },
+    "data/mastg/MASTG-TEST-0234.md": {
+     "sha256": "d1fe9aafdeeb28d2eeb1b50258fdcd8f1da6795e28df6933afd0474847d80e1a",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0234.md"
+    },
+    "data/mastg/MASTG-TEST-0235.md": {
+     "sha256": "9b59659ee3925576c0c363be7ac21066c778e947d420f86c762745766583a151",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0235.md"
+    },
+    "data/mastg/MASTG-TEST-0236.md": {
+     "sha256": "00dbc519968065136523990b42669739c4d2c4ab6eba08bb5778dfcc2174dda5",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0236.md"
+    },
+    "data/mastg/MASTG-TEST-0237.md": {
+     "sha256": "bc77550b42c199fc3cd5c22f04f276c9058843311dd98b1f8182c10fb2028363",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0237.md"
+    },
+    "data/mastg/MASTG-TEST-0238.md": {
+     "sha256": "73565bd3145115dc1b01dce14d71b8548e168e8f5bc0e49ba1f31d5286c6a7d4",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0238.md"
+    },
+    "data/mastg/MASTG-TEST-0239.md": {
+     "sha256": "cf9684fab9cb607c6cfc97e87606fc8024c89e3684abe832308eb462e9f8c4f4",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0239.md"
+    },
+    "data/mastg/MASTG-TEST-0242.md": {
+     "sha256": "31e9af9357e855233989fde70e0bfa9b0a346bed5815c48a3d2e50481da28aaa",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0242.md"
+    },
+    "data/mastg/MASTG-TEST-0243.md": {
+     "sha256": "1572a4f2c419c0ebbb798e533eae4efa637d8f3ce956d4ad84dbd12d5c4a3137",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0243.md"
+    },
+    "data/mastg/MASTG-TEST-0244.md": {
+     "sha256": "7d6377f4282553ef80b90bff830fa24a8ddff43ead4cf452f2ebea02721ed913",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0244.md"
+    },
+    "data/mastg/MASTG-TEST-0247.md": {
+     "sha256": "2add55d3c72c5c19aa7adc20a669b7989341e768f8f9d62c6f3af52d5f9cfdc2",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0247.md"
+    },
+    "data/mastg/MASTG-TEST-0249.md": {
+     "sha256": "9d296bf6d37e748e26f591ae82d06298b7499eef5601e117950d00ec2368272a",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0249.md"
+    },
+    "data/mastg/MASTG-TEST-0250.md": {
+     "sha256": "b047d4d78fb269ec5601dcaf4725eeb4452a9920b5f008e30cfb7126c711a571",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0250.md"
+    },
+    "data/mastg/MASTG-TEST-0251.md": {
+     "sha256": "90401a743436834170a075f91a9a3d914eeb88ff98e34338282faface1554451",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0251.md"
+    },
+    "data/mastg/MASTG-TEST-0252.md": {
+     "sha256": "660ad391b9ceedaf216d7dd4913206e4ac612ac1d6cd6fe10f0b04002885959d",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0252.md"
+    },
+    "data/mastg/MASTG-TEST-0253.md": {
+     "sha256": "1106e17a4144c77fd0d96950ba18b73b8718b3d6e4d02b24f4ac000d6b0bee5b",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0253.md"
+    },
+    "data/mastg/MASTG-TEST-0254.md": {
+     "sha256": "9b0a8e2d7501effe343399c8bf55b50c039a3bedabb00b29ad98b0691b6e9cb2",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0254.md"
+    },
+    "data/mastg/MASTG-TEST-0255.md": {
+     "sha256": "4ee4ca6937674baf8004136154dbf99cc1a2a00a8cd5b9427ab26ee60cb454bc",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0255.md"
+    },
+    "data/mastg/MASTG-TEST-0256.md": {
+     "sha256": "964dc3294d24039790de4517b470c8d951b0d2d5fcb098d6123a044bbbde3eb8",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0256.md"
+    },
+    "data/mastg/MASTG-TEST-0257.md": {
+     "sha256": "7182a188fa7ece26606dfcab43c3d402ebc19de9a01d351ecda9286f033a3deb",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0257.md"
+    },
+    "data/mastg/MASTG-TEST-0258.md": {
+     "sha256": "3cf93bfc270a48da726e660c3f33bc8436923edaed7ae5d11671f65f7c3eae9e",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0258.md"
+    },
+    "data/mastg/MASTG-TEST-0263.md": {
+     "sha256": "c5ed51426a2f5422d0ccf4d3ce465153ea6f64eb29c5b4d94209cc38632f3102",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0263.md"
+    },
+    "data/mastg/MASTG-TEST-0272.md": {
+     "sha256": "652d8a39d5abbf7d37894384c940961bab484964cc43a0f15848c8b9b1c7d37c",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0272.md"
+    },
+    "data/mastg/MASTG-TEST-0274.md": {
+     "sha256": "a54b0acf803aa49b664f72df9811fed941cc04e67638b63728f49fcec8f4b434",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0274.md"
+    },
+    "data/mastg/MASTG-TEST-0282.md": {
+     "sha256": "0b1820a965e6519ced50916fd7c90784ebf480eeee6fea22053c881c78e92470",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0282.md"
+    },
+    "data/mastg/MASTG-TEST-0283.md": {
+     "sha256": "305ffa57242496aff12290d8353cf8bb995ef78dfb44a352de3fec72be76a275",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0283.md"
+    },
+    "data/mastg/MASTG-TEST-0284.md": {
+     "sha256": "0812c3df76b15becfe0dd12b8e7379fb3f89e858f9777487e5423fd94059403f",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0284.md"
+    },
+    "data/mastg/MASTG-TEST-0285.md": {
+     "sha256": "70d0e5017b3eb688c7ca1ea03d2eb39ab01b9297335f8a6cd9fe107f5ebb9ad0",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0285.md"
+    },
+    "data/mastg/MASTG-TEST-0286.md": {
+     "sha256": "b1c7523b5bea692980a94027051b36f6152e19f0e493376499567caaf203dc70",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0286.md"
+    },
+    "data/mastg/MASTG-TEST-0288.md": {
+     "sha256": "f2edc928a7008c04533a8cce41530736a7d29de61ef294ca4743b1ce6b9f406d",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0288.md"
+    },
+    "data/mastg/MASTG-TEST-0289.md": {
+     "sha256": "971de7e486c2806cdbf9fbba4f59297d100b877b670ee1c1489e67554bbf2e42",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0289.md"
+    },
+    "data/mastg/MASTG-TEST-0291.md": {
+     "sha256": "d47df2498f9940086866e17c72e3c9297d71a7f26d70e5b4daf6c93ee4ef1962",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0291.md"
+    },
+    "data/mastg/MASTG-TEST-0295.md": {
+     "sha256": "01122ae9a5bb693769a559738e9fd5ed9bd7a4acf4f90682176b0b7931ab857e",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0295.md"
+    },
+    "data/mastg/MASTG-TEST-0304.md": {
+     "sha256": "4f31645069d700f286d5669c9de3c1900b1de6ccb90164c15f97d6742a584822",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0304.md"
+    },
+    "data/mastg/MASTG-TEST-0305.md": {
+     "sha256": "5642f00d182f92bcfe118f04ce58b3d90954cee415ae195e10dd6220cea87100",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0305.md"
+    },
+    "data/mastg/MASTG-TEST-0306.md": {
+     "sha256": "a02e902625af979f1543bb8930f788f4d03f2cce47fc7cee6898b8b28e85992e",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0306.md"
+    },
+    "data/mastg/MASTG-TEST-0307.md": {
+     "sha256": "7b3297de72bd4d9a1912b6edca0971c566c3d9bf0fa1ed4ee1460449434221d7",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0307.md"
+    },
+    "data/mastg/MASTG-TEST-0308.md": {
+     "sha256": "7dd6a3a3fb33fb0ed272c9ccd72d11f025f3863b81084b9c539dbe65d24a600b",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0308.md"
+    },
+    "data/mastg/MASTG-TEST-0309.md": {
+     "sha256": "c57f57ec4014f4cca1d5dc1cfe0a55fbfd9d92a071b6a43be431652ca14c3d2c",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0309.md"
+    },
+    "data/mastg/MASTG-TEST-0310.md": {
+     "sha256": "8081b5d85929c9b2cdd24a8647f0c893ef944d7f6f2aad6c9c4d5a7f30987749",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0310.md"
+    },
+    "data/mastg/MASTG-TEST-0312.md": {
+     "sha256": "9a240580213fd9a5a35e26b3b4d2a0b67bce15af75ff2a4c0e8271d6c450c310",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0312.md"
+    },
+    "data/mastg/MASTG-TEST-0315.md": {
+     "sha256": "bcc12ab02e65e1095da95a9ac598766587b5d0f81a3714c1111cf6d973e78295",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0315.md"
+    },
+    "data/mastg/MASTG-TEST-0316.md": {
+     "sha256": "8ee9d3a34086640f3036dd1c3578d6fe08f50f23da68a21472e9201246e9299f",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0316.md"
+    },
+    "data/mastg/MASTG-TEST-0318.md": {
+     "sha256": "b67dbd62ea5072b495f3af15f68c7774127addfb490c149e0fdb72854eae410d",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0318.md"
+    },
+    "data/mastg/MASTG-TEST-0319.md": {
+     "sha256": "507224e954de2ffc2ad4c794fff90c8de9e2a8f31dfe5cb73f5d782eb5d4601b",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0319.md"
+    },
+    "data/mastg/MASTG-TEST-0320.md": {
+     "sha256": "87d18994c45af7cd6480247ed39acc2e63537e35ab5196b44bf1f9f5f51d875c",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0320.md"
+    },
+    "data/mastg/MASTG-TEST-0324.md": {
+     "sha256": "a81a771fa881ab991bc0938b15825d8fe4cb6c08c954126a52ec5a694516d99d",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0324.md"
+    },
+    "data/mastg/MASTG-TEST-0325.md": {
+     "sha256": "1d48e13e8087d9087c9bbbbecdc862e8a1d8c5a15b1f1174e3b22678a37aedd6",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0325.md"
+    },
+    "data/mastg/MASTG-TEST-0326.md": {
+     "sha256": "579f5a5264088b8179164144f6d7acd880e58690c31855f6b56ecfa35bdc4dfc",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0326.md"
+    },
+    "data/mastg/MASTG-TEST-0327.md": {
+     "sha256": "47518bb138167de3afa64e66aabdd1d50c0ccc8a793407d20a72e514cc48c34d",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0327.md"
+    },
+    "data/mastg/MASTG-TEST-0328.md": {
+     "sha256": "4e42297fdc0b8d975cb6d5b765771272f00a26d6fb8b524d694ef8b88230b903",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0328.md"
+    },
+    "data/mastg/MASTG-TEST-0329.md": {
+     "sha256": "012db99894e8a34b78e88a014ab09bdeba79358d282d584e4b31c08c82f7c671",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0329.md"
+    },
+    "data/mastg/MASTG-TEST-0330.md": {
+     "sha256": "4af3a9892fddabb8d2a1d8487c89bfa72837b801b25d36be25ea9edeac7f1f0f",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0330.md"
+    },
+    "data/mastg/MASTG-TEST-0334.md": {
+     "sha256": "0b635dfa2f7db8aca44bc9cc73ead127ef78cd8bd922baacddf7e48c9fbe3745",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0334.md"
+    },
+    "data/mastg/MASTG-TEST-0337.md": {
+     "sha256": "a34765e5586272e2d10c4f6174fd6cdf2c7b35be094ca4d9e0b7c28957ffcc9b",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0337.md"
+    },
+    "data/mastg/MASTG-TEST-0338.md": {
+     "sha256": "3daa3a7749195b883420ad28795bb2c79af06e6dbc5ceea1af768f0db9dd254b",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0338.md"
+    },
+    "data/mastg/MASTG-TEST-0339.md": {
+     "sha256": "3f99ba114ea2e3cc41502dd690833c92d5b94baf3e6837daea5fedc08460db60",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0339.md"
+    },
+    "data/mastg/MASTG-TEST-0340.md": {
+     "sha256": "4226695fe1d57b7b34dcf9f4dc0d168714c7f4ccd45c4640e429e6f8f6e8ce40",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0340.md"
+    },
+    "data/mastg/MASTG-TEST-0341.md": {
+     "sha256": "e439df5cdf886266a4d80d698f32741671f2ed3e08445aa0ca351c9f1a695885",
+     "upstream": "plugins/code-security-skills/data/mastg/MASTG-TEST-0341.md"
+    },
+    "data/mastg/README.md": {
+     "sha256": "8c462ca2033a1773855020dc286d3aafb6ed0570cc90767787d45ed0c9b51a48",
+     "upstream": "plugins/code-security-skills/data/mastg/README.md"
+    },
+    "data/masvs/MASVS-AUTH-1.md": {
+     "sha256": "a113a28cc2d94ec304b65be24b629b0ad937dad982a943a0feef922d80660932",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-AUTH-1.md"
+    },
+    "data/masvs/MASVS-AUTH-2.md": {
+     "sha256": "b9742a3153c11ed61784a6f98a2281623207bc20c48fb7595c2711d9514e05fb",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-AUTH-2.md"
+    },
+    "data/masvs/MASVS-AUTH-3.md": {
+     "sha256": "489e3e5f59b72834d7f237b5598d02b8e76d9b0cb3978b237f2137099b4ba9ea",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-AUTH-3.md"
+    },
+    "data/masvs/MASVS-AUTH.md": {
+     "sha256": "0bec5cde83420d93f21849fc1878ee1cf366e7495f3e82dffee17640eee8e7f1",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-AUTH.md"
+    },
+    "data/masvs/MASVS-CODE-1.md": {
+     "sha256": "6dea5d217a57486dd446c6ed5f098571683177af9eb70cac3d6af9af5c474cd3",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-CODE-1.md"
+    },
+    "data/masvs/MASVS-CODE-2.md": {
+     "sha256": "c5aa42c034931502fddcbc04cec68b1bcd7fb23c8848ee247208c53fef01b836",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-CODE-2.md"
+    },
+    "data/masvs/MASVS-CODE-3.md": {
+     "sha256": "7d17e926fd3cc4f5b04f264f9935132921adb84d8dfa4f8c80d2ae29b82eee3f",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-CODE-3.md"
+    },
+    "data/masvs/MASVS-CODE-4.md": {
+     "sha256": "5a78043b2fcb6c1dcae0326702441f4f17099280953777d1c9579ae3da1e03e6",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-CODE-4.md"
+    },
+    "data/masvs/MASVS-CODE.md": {
+     "sha256": "be64a2f5ffc6857fd6169628ce132675a83682b8a47a45afc592756cacb4cb2b",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-CODE.md"
+    },
+    "data/masvs/MASVS-CRYPTO-1.md": {
+     "sha256": "e5c2fc9e4aafbce4b6974a60f8fc2aa9abfbc545267ee095905858791c279339",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-CRYPTO-1.md"
+    },
+    "data/masvs/MASVS-CRYPTO-2.md": {
+     "sha256": "97ddad5acfcff1a8c14e82326f5c90f44e3d32999b23b298c1254b9ddb4924cd",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-CRYPTO-2.md"
+    },
+    "data/masvs/MASVS-CRYPTO.md": {
+     "sha256": "b7fbf45185249af3a1b06d2c5ffbbbd48c49142b25368ab69d67a28bd8909924",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-CRYPTO.md"
+    },
+    "data/masvs/MASVS-NETWORK-1.md": {
+     "sha256": "1381cbb91ce6229d6f6376f8b98c63d08736e24ce1be2238f0e85d4d9a8785c8",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-NETWORK-1.md"
+    },
+    "data/masvs/MASVS-NETWORK-2.md": {
+     "sha256": "cef6f6e44be92b56f24f2f8d7e79418a388bb5191ad0946b7a6c3a460c734d2c",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-NETWORK-2.md"
+    },
+    "data/masvs/MASVS-NETWORK.md": {
+     "sha256": "d922281a98a40ca60b7bbe53dbbe073444eb0ee07c61b1ffcd3db6f787997615",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-NETWORK.md"
+    },
+    "data/masvs/MASVS-PLATFORM-1.md": {
+     "sha256": "1fe92933ec9b6c353b335f3d0dde86f4e083a3a321260778435bc19d90406bbc",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-PLATFORM-1.md"
+    },
+    "data/masvs/MASVS-PLATFORM-2.md": {
+     "sha256": "dcda8ed58f909d8462cb8f40685dc44d95039fc9e56d10c94e7d1673bd11b5f7",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-PLATFORM-2.md"
+    },
+    "data/masvs/MASVS-PLATFORM-3.md": {
+     "sha256": "1b194f0ed04433c592e030f00131c16f12f61793ef1416f0f570926737ca7953",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-PLATFORM-3.md"
+    },
+    "data/masvs/MASVS-PLATFORM.md": {
+     "sha256": "d70ff1982b9bff09c0afdea746c303cb739fff86d103b11cc0c9f9153e8522af",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-PLATFORM.md"
+    },
+    "data/masvs/MASVS-PRIVACY-1.md": {
+     "sha256": "90bd5a2543b54c545bdd78a5425416f748e0b478991c5a63eb8ecbbae2e76eab",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-PRIVACY-1.md"
+    },
+    "data/masvs/MASVS-PRIVACY-2.md": {
+     "sha256": "0bbf72f6746ddb461d11293599a5e19a06aa7e27f2158b671922fa26f94b56f2",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-PRIVACY-2.md"
+    },
+    "data/masvs/MASVS-PRIVACY-3.md": {
+     "sha256": "001b1919fda37ae2afefa9955b93c56548eb216ea9b8daf19a07e58d137fae49",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-PRIVACY-3.md"
+    },
+    "data/masvs/MASVS-PRIVACY-4.md": {
+     "sha256": "2b283b26b770ad8a972e4b4da80dcb515c5c1dcec8bcb846d25fe322bc15c0ee",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-PRIVACY-4.md"
+    },
+    "data/masvs/MASVS-PRIVACY.md": {
+     "sha256": "2e49ac4bdb3dedd483cbb168b08b79a8f944b5fa709d54aef76c8f875cc71aee",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-PRIVACY.md"
+    },
+    "data/masvs/MASVS-RESILIENCE-1.md": {
+     "sha256": "f39e2d12e0dbd949b285b5d49384f5ea8c05c1fcb300f640fd65990f615ed7bf",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-RESILIENCE-1.md"
+    },
+    "data/masvs/MASVS-RESILIENCE-2.md": {
+     "sha256": "e35f1b5f17670ab0cfef250f57bb263d532b9a24d42c870211e1bbc1e0be5185",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-RESILIENCE-2.md"
+    },
+    "data/masvs/MASVS-RESILIENCE-3.md": {
+     "sha256": "81c17aa8bad4e9c37fc9cb40af535e21d86222adadc76849f3a7bdbe530be2cb",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-RESILIENCE-3.md"
+    },
+    "data/masvs/MASVS-RESILIENCE-4.md": {
+     "sha256": "85ef5ae29af40ebe8290c624f6039eabe44205ada3fe72f23626976f4999aced",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-RESILIENCE-4.md"
+    },
+    "data/masvs/MASVS-RESILIENCE.md": {
+     "sha256": "f79dc49d5918afab1d02cc66cfd65b4bdd51d00b45b9161a76febdf8b13ac96b",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-RESILIENCE.md"
+    },
+    "data/masvs/MASVS-STORAGE-1.md": {
+     "sha256": "ee1f1ed856ad3b681d55d3e2a922e81cfc6373099c6f250fd0d96f0aab240cf8",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-STORAGE-1.md"
+    },
+    "data/masvs/MASVS-STORAGE-2.md": {
+     "sha256": "08179047323f4107a940fc4f94b5897c11726d84ee9acddd97703a047138d270",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-STORAGE-2.md"
+    },
+    "data/masvs/MASVS-STORAGE.md": {
+     "sha256": "31dde5860b4a668b8424b772cb8caec6e42bd266b13a41c5c4d4fe6d8c924ad3",
+     "upstream": "plugins/code-security-skills/data/masvs/MASVS-STORAGE.md"
+    },
+    "data/masvs/README.md": {
+     "sha256": "d15ebbcb9645676464ec6e197ab7f5bc7cb9b1cf77ab287399aaac8a492fd852",
+     "upstream": "plugins/code-security-skills/data/masvs/README.md"
+    },
+    "plays/mobile-code-review.md": {
+     "sha256": "83d0173628d85abce59ef917f3e5a2bb2eeb692a625658eb9abd5196200936ab",
+     "upstream": "plugins/code-security-skills/plays/mobile-code-review.md"
+    },
+    "templates/finding.md": {
+     "sha256": "aad190ef52d264f4704ef3b1a98cca4afeef09827a5f96dda9a4b825584993b2",
+     "upstream": "plugins/code-security-skills/templates/finding.md"
+    }
+   },
+   "license": "CC-BY-4.0 (skill text); CC-BY-SA-4.0 (data/masvs, data/mastg)",
+   "repo": "OWASP/secure-agent-playbook"
+  },
+  "mobile-owasp-masvs": {
+   "commit": "d29a1f8efad4728fa512711f5cc6bd1e472be5bf",
+   "files": {
+    "LICENSE": {
+     "sha256": "8fc1c4fad90705c49e9c38452df8faa1bc4e9910a9aae09d23e6a0d482854f8b",
+     "upstream": "LICENSE"
+    },
+    "LICENSE-CODE": {
+     "sha256": "88c42836b22984156295781eec85fc3de37991187db963d5a5c175b3c5319c95",
+     "upstream": "LICENSE-CODE"
+    },
+    "LICENSE-DOCS": {
+     "sha256": "2707cfe57027bf1f9ee9a3a15df8a083fe491ef647fa8e2898c9e1b4ae26665d",
+     "upstream": "LICENSE-DOCS"
+    },
+    "SKILL.md": {
+     "sha256": "76b90d684fabb4c194b131aa7ef392c187b2b0105c3e331b93e22540cbb7c9e0",
+     "upstream": ".github/skills/vuln/mobile-owasp-masvs/SKILL.md"
+    }
+   },
+   "license": "MIT (code) + CC-BY-4.0 (docs)",
+   "repo": "almasumdev/awesome-mobile-security-agent-skills"
+  },
+  "privacy-by-design": {
+   "commit": "d29a1f8efad4728fa512711f5cc6bd1e472be5bf",
+   "files": {
+    "LICENSE": {
+     "sha256": "8fc1c4fad90705c49e9c38452df8faa1bc4e9910a9aae09d23e6a0d482854f8b",
+     "upstream": "LICENSE"
+    },
+    "LICENSE-CODE": {
+     "sha256": "88c42836b22984156295781eec85fc3de37991187db963d5a5c175b3c5319c95",
+     "upstream": "LICENSE-CODE"
+    },
+    "LICENSE-DOCS": {
+     "sha256": "2707cfe57027bf1f9ee9a3a15df8a083fe491ef647fa8e2898c9e1b4ae26665d",
+     "upstream": "LICENSE-DOCS"
+    },
+    "SKILL.md": {
+     "sha256": "43a05b0f3c64cd2cd7c897333f3df6e60bd7de0a15020e27b2c5290f780ee840",
+     "upstream": ".github/skills/privacy/privacy-by-design/SKILL.md"
+    }
+   },
+   "license": "MIT (code) + CC-BY-4.0 (docs)",
+   "repo": "almasumdev/awesome-mobile-security-agent-skills"
+  },
+  "sca-audit": {
+   "commit": "65d4efd2cd0b081d52101e9708792b944e4ddebb",
+   "files": {
+    "LICENSE.md": {
+     "sha256": "a6ef5f90d5f4d6df60f02545fd1b2c05f7108a690af0f914098ffa0f7025dca1",
+     "upstream": "LICENSE.md"
+    },
+    "SKILL.md": {
+     "sha256": "afb2e55b0e9810aa4e5dbf89fcb71e2db36e830d5dc1c46627e8e32e64e7b7ff",
+     "upstream": "plugins/code-security-skills/skills/sca-audit/SKILL.md"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+     "sha256": "bb8c6c5c80f698f56a17757ce10a2fe7747e486918104b8a48cd0a7c65dcab77",
+     "upstream": "THIRD_PARTY_NOTICES.md"
+    },
+    "plays/sca-audit.md": {
+     "sha256": "3c9d77b3dc3802f50e0cbca85cf3231d51d7060bc704749f051850b269ee85e7",
+     "upstream": "plugins/code-security-skills/plays/sca-audit.md"
+    },
+    "templates/finding.md": {
+     "sha256": "aad190ef52d264f4704ef3b1a98cca4afeef09827a5f96dda9a4b825584993b2",
+     "upstream": "plugins/code-security-skills/templates/finding.md"
+    }
+   },
+   "license": "CC-BY-4.0 (skill text); CC-BY-SA-4.0 (data/masvs, data/mastg)",
+   "repo": "OWASP/secure-agent-playbook"
+  },
+  "secrets-scan": {
+   "commit": "65d4efd2cd0b081d52101e9708792b944e4ddebb",
+   "files": {
+    "LICENSE.md": {
+     "sha256": "a6ef5f90d5f4d6df60f02545fd1b2c05f7108a690af0f914098ffa0f7025dca1",
+     "upstream": "LICENSE.md"
+    },
+    "SKILL.md": {
+     "sha256": "dcb0c8236017a2f6530dcf310a02d5a1e49025623c800cf7fc2bd07100fa707d",
+     "upstream": "plugins/code-security-skills/skills/secrets-scan/SKILL.md"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+     "sha256": "bb8c6c5c80f698f56a17757ce10a2fe7747e486918104b8a48cd0a7c65dcab77",
+     "upstream": "THIRD_PARTY_NOTICES.md"
+    },
+    "plays/secrets-scan.md": {
+     "sha256": "69bd30f64b1202b68743e55cee96b92029c463c93b8035b385b0f96b83a438ac",
+     "upstream": "plugins/code-security-skills/plays/secrets-scan.md"
+    },
+    "templates/finding.md": {
+     "sha256": "aad190ef52d264f4704ef3b1a98cca4afeef09827a5f96dda9a4b825584993b2",
+     "upstream": "plugins/code-security-skills/templates/finding.md"
+    }
+   },
+   "license": "CC-BY-4.0 (skill text); CC-BY-SA-4.0 (data/masvs, data/mastg)",
+   "repo": "OWASP/secure-agent-playbook"
+  },
+  "secure-storage": {
+   "commit": "d29a1f8efad4728fa512711f5cc6bd1e472be5bf",
+   "files": {
+    "LICENSE": {
+     "sha256": "8fc1c4fad90705c49e9c38452df8faa1bc4e9910a9aae09d23e6a0d482854f8b",
+     "upstream": "LICENSE"
+    },
+    "LICENSE-CODE": {
+     "sha256": "88c42836b22984156295781eec85fc3de37991187db963d5a5c175b3c5319c95",
+     "upstream": "LICENSE-CODE"
+    },
+    "LICENSE-DOCS": {
+     "sha256": "2707cfe57027bf1f9ee9a3a15df8a083fe491ef647fa8e2898c9e1b4ae26665d",
+     "upstream": "LICENSE-DOCS"
+    },
+    "SKILL.md": {
+     "sha256": "def16dddf64e95844bbc3226f263bace4a290b00e57edb3be4e4661fbf826a39",
+     "upstream": ".github/skills/storage/secure-storage/SKILL.md"
+    }
+   },
+   "license": "MIT (code) + CC-BY-4.0 (docs)",
+   "repo": "almasumdev/awesome-mobile-security-agent-skills"
+  }
+ }
+}

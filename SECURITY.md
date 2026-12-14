@@ -22,7 +22,8 @@ Only the latest release on GitHub gets security fixes.
 - **Minimal permissions**, each explained when it's needed. See [PERMISSION_INVENTORY.md](docs/security/PERMISSION_INVENTORY.md).
 - **Few entry points.** Only the launcher screen and the Quick Settings tile (bound by the system) are exported.
 - **Checked on every change.** Security tests, Android Lint, release-APK checks, a dependency
-  vulnerability scan and a secret scan run in CI ([workflow](.github/workflows/security.yml)).
+  vulnerability scan (OSV.dev), a secret scan (Gitleaks) and static analysis (Semgrep) run in CI
+  ([workflow](.github/workflows/security.yml)).
 
 No app is completely secure. These documents record what was checked, how, and what is still open:
 

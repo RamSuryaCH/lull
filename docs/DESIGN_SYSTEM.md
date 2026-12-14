@@ -1,7 +1,14 @@
-# Design: Lull (Daylight)
+# Design system: Lull (Daylight)
 
-Lull is flat and light: paper, ink and one green. Dark glass, glows, 3D buttons, tilting cards and
-decorative gradients are out of bounds.
+This document describes the design system as it is implemented. The code is the source of truth:
+`ui/theme/Palette.kt`, `ui/theme/Theme.kt`, `ui/theme/ContinuousShape.kt`, `ui/components/`. Change both
+together (skill: `design-system-engineer`).
+
+Lull is flat and light: paper, ink and one green.
+
+## Out of bounds
+Dark glass, glows, blur, 3D buttons, tilting cards, decorative gradients, drop shadows, excessive cards and
+motion without a purpose.
 
 ## Principles
 - One screen, one job, one obvious action. The primary action is large and reachable by thumb.
@@ -10,7 +17,7 @@ decorative gradients are out of bounds.
 - Calm, adult tone. No guilt copy, ranks, XP or streak pressure.
 
 ## Colour (`ui/theme/Palette.kt`, checked by `ContrastTest`)
-| Role | Light (Paper) | Dark (Ink, only when "Match system appearance" is on) |
+| Role | Light (Paper) | Dark (Ink, only when "Dark mode with the system" is on) |
 |---|---|---|
 | Canvas | `#F5F2EA` | `#111310` |
 | Card | `#FFFFFF` | `#1B1E1A` |
@@ -53,4 +60,14 @@ animations off, everything is a plain state change.
 
 ## Accessibility
 Contrast is unit-tested. Text scales with the system; the tab bar stops scaling labels at 115%. Colour is
-never the only signal. Touch targets are at least 40 dp, rows at least 56 dp.
+never the only signal. Rows are at least 56 dp and buttons 58 dp. The selectable pills (focus length, app
+groups, `+5 min` chips) are 40 dp tall, below the 48 dp target: an open item for `accessibility-review`.
+
+## Open decisions
+
+**Palette direction (undecided).** A later brief specified an "Obsidian / Amber / Cream / Warm Gray" direction
+(`#0D0D0D`, `#F5A623`, `#F2EBD9`, `#2A2A2A`). That is a dark-first look with an amber accent. The app as
+built and approved uses the Daylight palette above (paper `#F5F2EA`, green `#0E5E4F`). The two can't both be
+the default. Until the owner chooses, keep the Daylight tokens; if Obsidian is chosen, it replaces the
+palette in `Palette.kt` as one reviewed change (contrast test, screenshots, this document), not screen by screen.
+
