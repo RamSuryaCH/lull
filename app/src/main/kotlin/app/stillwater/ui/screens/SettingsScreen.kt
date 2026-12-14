@@ -103,7 +103,6 @@ class SettingsViewModel @Inject constructor(
 ) : ViewModel() {
     fun setAllowCamera(on: Boolean) { viewModelScope.launch { settings.setAllowCamera(on) } }
     fun setGoal(min: Int) { viewModelScope.launch { settings.setDailyGoal(min) } }
-    fun setAbout(age: String, estimateMin: Int) { viewModelScope.launch { settings.setAbout(age, estimateMin) } }
     fun lockFor(days: Int) { viewModelScope.launch { settings.extendLock(System.currentTimeMillis(), days * app.stillwater.domain.CommitmentLock.DAY_MS) } }
     fun saveIdeas(text: String) { viewModelScope.launch { settings.setReplacements(text.lines()) } }
 
@@ -131,7 +130,6 @@ class SettingsViewModel @Inject constructor(
     }
 }
 
-private val AgeBrackets = listOf("Under 18", "18-24", "25-34", "35-44", "45-54", "55 and over")
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -225,7 +223,7 @@ fun SettingsScreen(
 
             SectionHeader("Data")
             GroupedCard {
-                ListRow("Export data", leading = { Tile(Icons.Rounded.Download, LocalExtras.current.palette.sky) }, subtitle = "Save everything stored here as a JSON file", chevron = true, onClick = { exportLauncher.launch("lull-export.json") })
+                ListRow("Export data", leading = { Tile(Icons.Rounded.Download, LocalExtras.current.palette.sky) }, subtitle = "A JSON file of your limits, sessions and screen time. It isn't encrypted, so keep it somewhere private.", chevron = true, onClick = { exportLauncher.launch("lull-export.json") })
                 RowDivider(startInset = 66.dp)
                 ListRow("Delete all data", leading = { Tile(Icons.Rounded.DeleteOutline, app.stillwater.ui.theme.Tint(MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.error)) }, destructive = true, enabled = !locked, onClick = { confirmReset = true })
             }

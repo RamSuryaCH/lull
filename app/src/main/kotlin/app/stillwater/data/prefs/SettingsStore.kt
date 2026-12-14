@@ -19,9 +19,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 
 data class Settings(
     val onboardingDone: Boolean = false,
-    val ageBracket: String = "",
     /** Self-reported average daily screen time (minutes) from onboarding. 0 = not provided. */
-    val estimateMinutes: Int = 0,
     val streak: StreakState = StreakState(),
     val lastClosedDate: String = "",
     val notificationsEnabled: Boolean = true,
@@ -41,12 +39,13 @@ data class Settings(
     val allowCamera: Boolean = false,
 )
 
-private val Context.dataStore: DataStore<Preferences> by preferencesDataStore("settings")
+internal val Context.dataStore: DataStore<Preferences> by preferencesDataStore("settings")
 
 @Singleton
 class SettingsStore @Inject constructor(@ApplicationContext private val context: Context) {
     private object K {
         val onboarding = booleanPreferencesKey("onboarding_done")
+        // Retired keys, kept only so dropRetiredFields() can erase them.
         val age = stringPreferencesKey("age_bracket")
         val estimate = intPreferencesKey("estimate_min")
         val streak = intPreferencesKey("streak_current")
@@ -70,8 +69,6 @@ class SettingsStore @Inject constructor(@ApplicationContext private val context:
     val settings: Flow<Settings> = context.dataStore.data.map { p ->
         Settings(
             onboardingDone = p[K.onboarding] ?: false,
-            ageBracket = p[K.age] ?: "",
-            estimateMinutes = p[K.estimate] ?: 0,
             streak = StreakState(p[K.streak] ?: 0, p[K.best] ?: 0, p[K.freezes] ?: 0),
             lastClosedDate = p[K.lastClosed] ?: "",
             notificationsEnabled = p[K.notifications] ?: true,
@@ -88,14 +85,17 @@ class SettingsStore @Inject constructor(@ApplicationContext private val context:
 
     suspend fun current(): Settings = settings.first()
 
-    suspend fun completeOnboarding(age: String, estimateMin: Int) = context.dataStore.edit {
-        it[K.onboarding] = true; it[K.age] = age; it[K.estimate] = estimateMin
-    }
+    suspend fun completeOnboarding() = context.dataStore.edit { it[K.onboarding] = true }
+
+    /**
+     * Data minimisation: age bracket and the self-reported screen-time guess are no longer used by any
+     * screen, so any value saved by an older build is erased (LULL-SEC-005).
+     */
+    suspend fun dropRetiredFields() = context.dataStore.edit { it.remove(K.age); it.remove(K.estimate) }
     suspend fun setStreak(s: StreakState, lastClosed: String) = context.dataStore.edit {
         it[K.streak] = s.current; it[K.best] = s.best; it[K.freezes] = s.freezes; it[K.lastClosed] = lastClosed
     }
     suspend fun setLastClosed(date: String) = context.dataStore.edit { it[K.lastClosed] = date }
-    suspend fun setAbout(age: String, estimateMin: Int) = context.dataStore.edit { it[K.age] = age; it[K.estimate] = estimateMin.coerceIn(0, 24 * 60) }
     suspend fun setAllowCamera(on: Boolean) = context.dataStore.edit { it[K.allowCamera] = on }
     suspend fun setFollowSystem(on: Boolean) = context.dataStore.edit { it[K.followSystem] = on }
     suspend fun setNotifications(on: Boolean) = context.dataStore.edit { it[K.notifications] = on }

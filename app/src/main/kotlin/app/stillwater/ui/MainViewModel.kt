@@ -36,7 +36,10 @@ class MainViewModel @Inject constructor(
     private val _apps = MutableStateFlow<List<InstalledApp>>(emptyList())
     val apps: StateFlow<List<InstalledApp>> = _apps
 
-    init { viewModelScope.launch { _apps.value = installedApps.launchable() } }
+    init {
+        viewModelScope.launch { _apps.value = installedApps.launchable() }
+        viewModelScope.launch { settingsStore.dropRetiredFields() }
+    }
 
     /** Package chosen from Screen time's "Limit" button; Home consumes it to open a prefilled sheet. */
     val pendingIntention = MutableStateFlow<String?>(null)
@@ -51,7 +54,7 @@ class MainViewModel @Inject constructor(
 
     /** Setup is finished with sensible defaults: no goal, no profile. Everything else is optional in Settings. */
     fun completeOnboarding() = viewModelScope.launch {
-        settingsStore.completeOnboarding("", 0)
+        settingsStore.completeOnboarding()
         coordinator.refresh()
     }
     fun setFollowSystem(on: Boolean) = viewModelScope.launch { settingsStore.setFollowSystem(on) }

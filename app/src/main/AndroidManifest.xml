@@ -56,7 +56,6 @@
             android:excludeFromRecents="true"
             android:launchMode="singleTask"
             android:taskAffinity=""
-            android:showWhenLocked="true"
             android:theme="@style/Theme.Stillwater.Shield" />
 
         <service

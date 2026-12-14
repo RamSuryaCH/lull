@@ -96,6 +96,13 @@ Bricolage Grotesque and running text uses Inter (both SIL OFL, licences in `docs
 Flat shapes only: no glass, glow or 3D. Contrast is checked by a unit test, and a dark variant
 follows the system when you turn it on in Settings. Details are in `docs/DESIGN.md`.
 
+## Security and privacy
+
+See [SECURITY.md](SECURITY.md) to report a problem, and `docs/security/` for the threat model,
+audit, permission inventory, data and privacy notes, dependency audit and release checklist.
+`./gradlew :app:testDebugUnitTest` includes security tests, and `scripts/verify-release-apk.sh`
+checks a built APK.
+
 ## Architecture
 
 Single Gradle module, layered packages, MVVM, Hilt, Room, DataStore, WorkManager, Jetpack Compose.

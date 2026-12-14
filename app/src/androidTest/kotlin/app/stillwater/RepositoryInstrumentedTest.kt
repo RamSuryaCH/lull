@@ -6,6 +6,8 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.stillwater.data.TimeProvider
 import app.stillwater.data.db.StillwaterDatabase
+import app.stillwater.data.prefs.dataStore
+import androidx.datastore.preferences.core.edit
 import app.stillwater.data.repo.FocusGroupRepository
 import app.stillwater.data.repo.IntentionRepository
 import app.stillwater.data.usage.UsageRepository
@@ -60,6 +62,17 @@ class RepositoryInstrumentedTest {
     }
 
     @After fun tearDown() = db.close()
+
+    /** LULL-SEC-005: values an older build saved for the retired "About you" fields are erased. */
+    @Test fun retiredPersonalFieldsAreErased() = runBlocking {
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        val age = androidx.datastore.preferences.core.stringPreferencesKey("age_bracket")
+        val estimate = androidx.datastore.preferences.core.intPreferencesKey("estimate_min")
+        ctx.dataStore.edit { it[age] = "25-34"; it[estimate] = 240 }
+        store.dropRetiredFields()
+        val p = ctx.dataStore.data.first()
+        assertNull(p[age]); assertNull(p[estimate])
+    }
 
     @Test fun sessionCompletesAndAwardsXpExactlyOnce() = runBlocking {
         val r = sessions.start("Deep work", 25, false, BlockMode.BLOCK_LIST, listOf("a.b"))
