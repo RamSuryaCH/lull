@@ -1,0 +1,6 @@
+<resources>
+    <color name="window_bg_night">#F5F2EA</color>
+    <color name="window_bg">#F5F2EA</color>
+    <color name="shield_bg">#0E5E4F</color>
+    <color name="icon_bg">#F5F2EA</color>
+</resources>

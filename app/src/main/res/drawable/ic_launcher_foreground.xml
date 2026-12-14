@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- The Lull mark: a low sun settling behind a soft hill. -->
+    <path android:fillColor="#F4C95D"
+        android:pathData="M54,47m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0" />
+    <path android:fillColor="#1E7A66"
+        android:pathData="M0,66 C18,58 34,57 54,62 C72,66 88,64 108,57 L108,108 L0,108 Z" />
+    <path android:fillColor="#F5F2EA"
+        android:pathData="M0,74 C20,66 38,68 56,72 C74,76 90,73 108,67 L108,108 L0,108 Z" />
+</vector>

@@ -1,0 +1,56 @@
+# Design: Lull (Daylight)
+
+Lull is flat and light: paper, ink and one green. Dark glass, glows, 3D buttons, tilting cards and
+decorative gradients are out of bounds.
+
+## Principles
+- One screen, one job, one obvious action. The primary action is large and reachable by thumb.
+- Flat. No gradients, glows, glass, blur, 3D or drop shadows. Depth comes from white cards on warm paper.
+- One chromatic colour. Green-teal means "the thing to press" and nothing else.
+- Calm, adult tone. No guilt copy, ranks, XP or streak pressure.
+
+## Colour (`ui/theme/Palette.kt`, checked by `ContrastTest`)
+| Role | Light (Paper) | Dark (Ink, only when "Match system appearance" is on) |
+|---|---|---|
+| Canvas | `#F5F2EA` | `#111310` |
+| Card | `#FFFFFF` | `#1B1E1A` |
+| Ink | `#15130E` | `#F4F1E8` |
+| Accent | `#0E5E4F` | `#7FD9BE` |
+Status colours (success, warning, danger) are used only for status, always with an icon or word.
+Four soft category tints (sky, peach, lilac, sun) colour chips, shortcut tiles and decoration only. They are
+never used for an action or a status.
+
+## Type (`ui/theme/Theme.kt`)
+Bricolage Grotesque for titles and figures; Inter for running text and controls. Body 16 sp, smallest text 12 sp.
+Figures use tabular numerals. Largest figure 64 sp ExtraBold.
+
+## Shape and components
+- Cards 22-28 dp radius, white, no border. Buttons are full pills, 58 dp tall; pressed state is a 3% shrink.
+- Bottom bar is flat on the paper colour; the selected tab gets a filled pill.
+- Home: a solid accent focus card (length, apps, Start), then today's screen time, then intentions.
+- Block screen: a full-bleed field of the accent colour with large type left-aligned at the bottom.
+- Progress: the focus garden (`ui/components/Garden.kt`). Last 5 weeks, one soil row per week, one plant per day. Quiet day: a seed. Rest day: a sprout. Focused day: a stem and five-petal bloom; height, bloom size and colour all step up at 15m, 30m and 1h, with a legend. Tap a plant for the day in words.
+
+## Components (`ui/components/Elements.kt`)
+- `StatChip`: tinted pill with an icon and a count (still-day streak, focused time this week).
+- `WeekStrip`: Monday to Sunday. Today is a white pill, a kept day a filled check, a rest day a dot. A quiet day is an empty ring, never a cross.
+- `AppStack`: overlapping app icons with "+n", used on the focus card and the empty limits card.
+- `ShortcutTile`: tinted tile with a circle icon, title and hint (Schedules, Focus groups).
+- `FocusArt`: flat sun and hills drawn at low alpha behind the focus card. Decorative and hidden from TalkBack.
+- `TopApps`: the three most-used apps today, each an icon over a bar with the time.
+
+## Shared patterns
+- `PillSegments` replaces every outlined segmented control: a soft track with the chosen option as a white pill.
+- Settings rows each carry a small tinted icon tile; dividers inset past the icon.
+- Schedules: starter templates are a two-column grid of tinted tiles; your own schedules show an "On until" pill when active.
+- Screen time: the top 8 apps (1 minute or more) with icon, time and bar on one row, "Show all" for the rest.
+- Running session: a full green card with the app stack, a white ring countdown and +5/+15/+30 pills.
+- App icon: a warm sun over green and cream hills on Lull green; a separate monochrome layer for themed icons.
+
+## Motion
+Screen changes cross-fade (tabs) or slide on one axis. Press feedback is a quick spring. With system
+animations off, everything is a plain state change.
+
+## Accessibility
+Contrast is unit-tested. Text scales with the system; the tab bar stops scaling labels at 115%. Colour is
+never the only signal. Touch targets are at least 40 dp, rows at least 56 dp.

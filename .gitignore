@@ -1,0 +1,14 @@
+*.iml
+.gradle
+local.properties
+/build
+/app/build
+.idea
+*.jks
+keystore.properties
+/dist
+.kotlin
+.DS_Store
+.claude
+.impeccable
+/brag-output
