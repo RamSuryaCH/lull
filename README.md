@@ -22,7 +22,7 @@ phone. Every feature is available from first launch.
 
 ## Install
 
-Download `Lull-1.0.0.apk` from the [latest release](https://github.com/RamSuryaCH/lull/releases/latest)
+Download the `Lull-<version>.apk` file from the [latest release](https://github.com/RamSuryaCH/lull/releases/latest)
 and open it on your phone (Android 8.0 or newer). Android will ask you to allow installs from your
 browser or file manager the first time. Lull is not on the Play Store yet.
 
