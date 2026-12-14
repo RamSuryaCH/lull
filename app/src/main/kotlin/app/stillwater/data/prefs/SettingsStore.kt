@@ -33,6 +33,8 @@ data class Settings(
     val lastEmergencyAt: Long = 0L,
     /** Things to do instead of scrolling, one per line. */
     val replacements: List<String> = emptyList(),
+    /** Optional app lock: biometrics or the screen lock before Lull shows anything. */
+    val appLock: Boolean = false,
     /** Designed dark. When true the app follows the system light/dark setting instead. */
     val followSystem: Boolean = false,
     /** Lets the camera app open during sessions and schedules. Off by default. */
@@ -59,6 +61,7 @@ class SettingsStore @Inject constructor(@ApplicationContext private val context:
         val lockUntil = longPreferencesKey("lock_until")
         val lastEmergency = longPreferencesKey("last_emergency")
         val replacements = stringPreferencesKey("replacements")
+        val appLock = booleanPreferencesKey("app_lock")
         val followSystem = booleanPreferencesKey("follow_system")
         val allowCamera = booleanPreferencesKey("allow_camera")
         val anchorWall = longPreferencesKey("clock_anchor_wall")
@@ -80,6 +83,7 @@ class SettingsStore @Inject constructor(@ApplicationContext private val context:
             followSystem = p[K.followSystem] ?: false,
             allowCamera = p[K.allowCamera] ?: false,
             replacements = (p[K.replacements] ?: "").lines().map { it.trim() }.filter { it.isNotEmpty() },
+            appLock = p[K.appLock] ?: false,
         )
     }
 
@@ -96,6 +100,7 @@ class SettingsStore @Inject constructor(@ApplicationContext private val context:
         it[K.streak] = s.current; it[K.best] = s.best; it[K.freezes] = s.freezes; it[K.lastClosed] = lastClosed
     }
     suspend fun setLastClosed(date: String) = context.dataStore.edit { it[K.lastClosed] = date }
+    suspend fun setAppLock(on: Boolean) = context.dataStore.edit { it[K.appLock] = on }
     suspend fun setAllowCamera(on: Boolean) = context.dataStore.edit { it[K.allowCamera] = on }
     suspend fun setFollowSystem(on: Boolean) = context.dataStore.edit { it[K.followSystem] = on }
     suspend fun setNotifications(on: Boolean) = context.dataStore.edit { it[K.notifications] = on }

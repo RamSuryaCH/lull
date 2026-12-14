@@ -109,7 +109,8 @@ fun ScreenTimeScreen(
                         },
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Text(if (noData) "No data" else formatDuration(detail?.totalMs ?: 0), style = MaterialTheme.typography.displayMedium)
+                    if (noData) Text("No data", style = MaterialTheme.typography.displayMedium)
+                    else app.stillwater.ui.components.AnimatedDuration(detail?.totalMs ?: 0, MaterialTheme.typography.displayMedium)
                     Text(
                         if (noData) "Android no longer has this day, and Lull wasn't there to save it."
                         else (if ((detail?.pickups ?: 0) > 0) "${detail?.pickups} ${if (detail?.pickups == 1) "pickup" else "pickups"} · " else "") + (if (s.knownDays < s.days.size) "average of ${s.knownDays} ${if (s.knownDays == 1) "day" else "days"}: " else "${s.range}-day average: ") + formatDuration(s.averageMs),

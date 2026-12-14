@@ -127,6 +127,7 @@ fun OnboardingScreen(
     val onBrand = MaterialTheme.colorScheme.onPrimary
     val ground by androidx.compose.animation.animateColorAsState(if (cover) brand else paper, tween(400), label = "ground")
     Box(Modifier.fillMaxSize().background(ground))
+    if (cover) app.stillwater.ui.components.FocusArt(onBrand, Modifier.fillMaxSize(), rise = true)
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp, vertical = 16.dp)) {
         Row(Modifier.fillMaxWidth().padding(top = 8.dp).semantics { contentDescription = "Step ${index + 1} of ${Step.entries.size}" }, horizontalArrangement = Arrangement.Center) {
             Step.entries.forEachIndexed { i, _ ->
@@ -193,11 +194,11 @@ fun OnboardingScreen(
                     colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = onBrand, contentColor = brand),
                 ) { Text("Get started", style = MaterialTheme.typography.labelLarge) }
                 Step.USAGE -> {
-                    PrimaryButton("Open Settings", { context.startActivity(permissionHelper.usageAccessIntent()) })
+                    PrimaryButton("Open Settings", { permissionHelper.open(permissionHelper.usageAccessIntent()) })
                     TextButton(onClick = { index++ }, Modifier.align(Alignment.CenterHorizontally)) { Text("Not now") }
                 }
                 Step.SHIELD -> {
-                    PrimaryButton("Open Settings", { context.startActivity(permissionHelper.overlayIntent()) })
+                    PrimaryButton("Open Settings", { permissionHelper.open(permissionHelper.overlayIntent()) })
                     TextButton(onClick = { index++ }, Modifier.align(Alignment.CenterHorizontally)) { Text("Not now") }
                 }
                 Step.APPS -> {

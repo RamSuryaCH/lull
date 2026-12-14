@@ -71,6 +71,7 @@ import app.stillwater.ui.components.ShortcutTile
 import app.stillwater.ui.components.StatChip
 import app.stillwater.ui.components.TopApps
 import app.stillwater.ui.components.WeekStrip
+import androidx.compose.animation.togetherWith
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import app.stillwater.ui.components.PillSegments
@@ -215,7 +216,7 @@ fun HomeScreen(
                 val extras = LocalExtras.current
                 SoftCard(Modifier.fillMaxWidth(), extras.successContainer) {
                     Row(Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Outlined.CheckCircle, null, tint = extras.onSuccessContainer)
+                        app.stillwater.ui.components.BloomBadge(extras.onSuccessContainer, size = 36.dp)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(if (minutes > 0) "Focused for ${formatMinutes(minutes)}" else "Limits kept", style = MaterialTheme.typography.titleMedium, color = extras.onSuccessContainer)
@@ -296,7 +297,7 @@ private fun Summary(s: HomeState, onSetGoal: () -> Unit, onOpenUsage: () -> Unit
             Row(Modifier.semantics(mergeDescendants = true) { contentDescription = description }, verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("Screen time today", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(formatDuration(s.screenTimeTodayMs), style = MaterialTheme.typography.displayMedium.copy(fontSize = 52.sp, lineHeight = 56.sp))
+                    app.stillwater.ui.components.AnimatedDuration(s.screenTimeTodayMs, MaterialTheme.typography.displayMedium.copy(fontSize = 52.sp, lineHeight = 56.sp))
                     if (goalMs > 0) Text(
                         if (over) "${formatDuration(s.screenTimeTodayMs - goalMs)} over goal" else "${formatDuration(goalMs - s.screenTimeTodayMs)} left",
                         style = MaterialTheme.typography.bodyMedium, color = if (over) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -354,7 +355,17 @@ private fun FocusCard(s: HomeState, vm: HomeViewModel, onSetup: () -> Unit, onOp
             if (group != null && group.packages.isNotEmpty()) AppStack(group.packages, size = 26.dp, ring = bg)
         }
         Row(verticalAlignment = Alignment.Bottom) {
-            Text("$minutes", style = MaterialTheme.typography.displayMedium, color = fg)
+            // The number rolls up or down to the new length, like a counter.
+            val reduce = app.stillwater.ui.components.rememberReduceMotion()
+            androidx.compose.animation.AnimatedContent(
+                minutes, label = "minutes",
+                transitionSpec = {
+                    val up = targetState > initialState
+                    if (reduce) androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(90)) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(90))
+                    else (androidx.compose.animation.slideInVertically(app.stillwater.ui.components.Springs.smooth()) { if (up) it else -it } + androidx.compose.animation.fadeIn()) togetherWith
+                        (androidx.compose.animation.slideOutVertically(app.stillwater.ui.components.Springs.smooth()) { if (up) -it else it } + androidx.compose.animation.fadeOut())
+                },
+            ) { m -> Text("$m", style = MaterialTheme.typography.displayMedium, color = fg) }
             Text(" min", style = MaterialTheme.typography.titleLarge, color = fg.copy(alpha = 0.8f), modifier = Modifier.padding(bottom = 10.dp))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

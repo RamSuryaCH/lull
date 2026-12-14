@@ -1,7 +1,7 @@
 # Testing strategy
 
 How Lull is tested, what is covered, and what isn't yet. Skill: `android-testing`.
-Counts below are the number of `@Test` methods per file on 2026-12-14. The last full run passed 106 JVM and
+Counts below are the number of `@Test` methods per file on 2026-12-15. The last full run passed 119 JVM and
 18 instrumented tests.
 
 ## Layers
@@ -26,8 +26,9 @@ Counts below are the number of `@Test` methods per file on 2026-12-14. The last 
 | `ClockGuardTest.kt` | 8 |
 | `NewFeaturesTest.kt` | 8 |
 | `IntentionProgressTest.kt` | 7 |
+| `AppLockAndInputTest.kt` (`AppLockPolicyTest`, `InputLimitsTest`) | 11 |
+| `SourceSecurityTest.kt` | 8 |
 | `ManifestSecurityTest.kt` | 6 |
-| `SourceSecurityTest.kt` | 6 |
 | `FocusGridTest.kt` | 5 |
 | `HoldToEndButtonTest.kt` | 4 |
 | `ContrastTest.kt` | 3 |

@@ -42,7 +42,7 @@ class ScheduleRepository @Inject constructor(
         if (existing != null && locked()) return null
         val s = ScheduledSession(
             id = existing?.id ?: UUID.randomUUID().toString(),
-            name = name.ifBlank { "Scheduled session" }, emoji = emoji.ifBlank { "phone" },
+            name = app.stillwater.domain.InputLimits.name(name, "Scheduled session"), emoji = emoji.ifBlank { "phone" },
             startMin = startMin, endMin = endMin, weekdays = weekdays, mode = mode,
             packages = packages.distinct(), enabled = enabled, createdAt = existing?.createdAt ?: time.now(),
         )

@@ -234,7 +234,7 @@ fun ScheduleEditorScreen(id: String?, apps: List<InstalledApp>, onBack: () -> Un
             }
             GroupedCard {
                 TextField(
-                    name, { name = it }, singleLine = true, placeholder = { Text("Name") }, modifier = Modifier.fillMaxWidth(),
+                    name, { name = it.take(app.stillwater.domain.InputLimits.NAME_MAX) }, singleLine = true, placeholder = { Text("Name") }, modifier = Modifier.fillMaxWidth(),
                     colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent, focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent),
                 )
                 RowDivider()

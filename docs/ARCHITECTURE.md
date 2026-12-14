@@ -29,7 +29,7 @@ There is no server and no network path.
 | `data/usage` | `UsageRepository` (live usage), `UsageHistoryRepository` (saved daily totals), `InstalledApps` | Android framework |
 | `data/prefs` | `SettingsStore` (DataStore Preferences) | DataStore |
 | `data/` | `DataExporter` (JSON export), `TimeProvider` | |
-| `system/` | `MonitoringService`, `ShieldActivity`, `BlockingCoordinator`, `AlarmScheduler`, receivers (`BootReceiver`, `BoundaryReceiver`), `DailyResetWorker`, `ClockWatch`, `FocusTileService`, `Notifier`, `Permissions` | `data`, `domain` |
+| `system/` | `MonitoringService`, `ShieldActivity`, `BlockingCoordinator`, `AppLock`, `AlarmScheduler`, receivers (`BootReceiver`, `BoundaryReceiver`), `DailyResetWorker`, `ClockWatch`, `FocusTileService`, `Notifier`, `Permissions` | `data`, `domain` |
 | `ui/` | `theme/`, `components/`, `nav/AppNav.kt`, `screens/` (screens and `@HiltViewModel`s), `MainViewModel` | `data/repo`, `domain` |
 | `di/` | `AppModule` (database, DAOs, `@ApplicationScope` coroutine scope, `PauseGate`) | Hilt |
 
@@ -72,5 +72,8 @@ transfer are disabled.
 | 2026-12 | Daylight design (paper, ink, one green) replacing the dark aurora look | Keep dark | Owner preferred a minimal, calm look; see `docs/DESIGN_SYSTEM.md` "Open decisions" for a pending palette question |
 | 2026-12 | Kotlin 2.4.21 with Hilt 2.57 and a pinned `kotlin-metadata-jvm` | Hilt 2.61 with AGP 9 | Security fix (LULL-SEC-001) without the larger AGP 9 migration, which remains open |
 | 2026-12 | Keep Kotlin package `app.stillwater`; application ID `app.lull` | Rename the package | A package rename touches every file and the database name, for no user benefit |
+
+| 2026-12 | Optional App lock with AndroidX `BiometricPrompt` (screen lock fallback), no encryption key | CryptoObject-bound key; SQLCipher with an auth-bound key | The threat is a person holding the unlocked phone; a UI gate answers it without key-loss risk. `MainActivity` became a `FragmentActivity` because the prompt needs one |
+| 2026-12 | Guarded foreground-service start with a "Blocking is paused" notification | Exact alarms only; WorkManager expedited work | Android 12+ and 15 limits can't be worked around safely; asking the user to open Lull is honest and always allowed |
 
 Add a row for any change that is costly to reverse. If a decision is replaced, add a new row that says so.

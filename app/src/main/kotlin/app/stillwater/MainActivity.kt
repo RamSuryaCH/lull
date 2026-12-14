@@ -1,7 +1,6 @@
 package app.stillwater
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -29,16 +28,25 @@ import javax.inject.Inject
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : androidx.fragment.app.FragmentActivity() {
     @Inject lateinit var installedApps: InstalledApps
     private val vm: MainViewModel by viewModels()
     private var resumeTick by mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Android 12+ already drops touches that pass through untrusted overlays; older versions need this (LULL-SEC-017).
+        if (android.os.Build.VERSION.SDK_INT < 31) window.decorView.filterTouchesWhenObscured = true
         setContent {
             val settings by vm.settings.collectAsStateWithLifecycle()
+            val locked by vm.locked.collectAsStateWithLifecycle()
             val s = settings
+            // With App lock on, keep Lull's screens out of Recents thumbnails and screenshots.
+            androidx.compose.runtime.DisposableEffect(s?.appLock) {
+                if (s?.appLock == true) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+                else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+                onDispose { }
+            }
             val follow = s?.followSystem == true
             val sysDark = androidx.compose.foundation.isSystemInDarkTheme()
             val dark = follow && sysDark
@@ -52,11 +60,23 @@ class MainActivity : ComponentActivity() {
             StillwaterTheme(followSystem = follow) {
                 CompositionLocalProvider(LocalInstalledApps provides installedApps) {
                     Surface(Modifier.fillMaxSize(), color = if (s != null && !s.onboardingDone) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.background) {
-                        if (s != null) Box(Modifier.statusBarsPadding()) { AppNav(vm, s, resumeTick) }
+                        if (s != null && s.appLock && locked) {
+                            app.stillwater.ui.screens.LockScreen(onUnlocked = vm::markUnlocked, onLockUnavailable = { vm.disableLockWithoutScreenLock() })
+                        } else if (s != null) Box(Modifier.statusBarsPadding()) { AppNav(vm, s, resumeTick) }
                     }
                 }
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        vm.onForeground()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) vm.onBackground()
     }
 
     override fun onResume() {

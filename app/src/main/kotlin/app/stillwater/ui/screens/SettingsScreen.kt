@@ -51,6 +51,7 @@ import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.PhotoCamera
@@ -99,8 +100,11 @@ class SettingsViewModel @Inject constructor(
     private val settings: SettingsStore,
     private val coordinator: BlockingCoordinator,
     private val exporter: DataExporter,
+    private val appLock: app.stillwater.system.AppLock,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
+    /** Called only after a successful BiometricPrompt, so turning the lock on or off always proves it's the owner. */
+    fun setAppLock(on: Boolean) { viewModelScope.launch { settings.setAppLock(on); appLock.markUnlocked() } }
     fun setAllowCamera(on: Boolean) { viewModelScope.launch { settings.setAllowCamera(on) } }
     fun setGoal(min: Int) { viewModelScope.launch { settings.setDailyGoal(min) } }
     fun lockFor(days: Int) { viewModelScope.launch { settings.extendLock(System.currentTimeMillis(), days * app.stillwater.domain.CommitmentLock.DAY_MS) } }
@@ -154,6 +158,12 @@ fun SettingsScreen(
     var confirmLockDays by remember { mutableStateOf<Int?>(null) }
     var ideasSheet by remember { mutableStateOf(false) }
     var exportMsg by remember { mutableStateOf<String?>(null) }
+    var lockMsg by remember { mutableStateOf<String?>(null) }
+    /** With App lock on, sensitive actions ask for the phone's biometrics or screen lock again. */
+    fun withAuth(title: String, action: () -> Unit) {
+        if (!settings.appLock) return action()
+        app.stillwater.system.AppLock.authenticate(context, title, null) { ok, err -> if (ok) action() else if (err != null) lockMsg = err }
+    }
     val locked = settings.lockUntil > System.currentTimeMillis()
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { onRefreshPermissions() }
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -168,17 +178,17 @@ fun SettingsScreen(
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SectionHeader("Permissions")
             GroupedCard {
-                PermissionRow("Usage access", permissions.usageAccess, required = true, icon = Icons.Rounded.BarChart, tint = LocalExtras.current.palette.sky) { context.startActivity(helper.usageAccessIntent()) }
+                PermissionRow("Usage access", permissions.usageAccess, required = true, icon = Icons.Rounded.BarChart, tint = LocalExtras.current.palette.sky) { helper.open(helper.usageAccessIntent()) }
                 RowDivider(startInset = 66.dp)
-                PermissionRow("Display over other apps", permissions.overlay, required = true, icon = Icons.Rounded.Layers, tint = LocalExtras.current.palette.lilac) { context.startActivity(helper.overlayIntent()) }
+                PermissionRow("Display over other apps", permissions.overlay, required = true, icon = Icons.Rounded.Layers, tint = LocalExtras.current.palette.lilac) { helper.open(helper.overlayIntent()) }
                 RowDivider(startInset = 66.dp)
                 PermissionRow("Notifications", permissions.notifications, icon = Icons.Rounded.Notifications, tint = LocalExtras.current.palette.peach) {
-                    if (Build.VERSION.SDK_INT >= 33) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) else context.startActivity(helper.notificationSettingsIntent())
+                    if (Build.VERSION.SDK_INT >= 33) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) else helper.open(helper.notificationSettingsIntent())
                 }
                 RowDivider(startInset = 66.dp)
-                PermissionRow("Exact alarms", permissions.exactAlarms, icon = Icons.Rounded.Alarm, tint = LocalExtras.current.palette.sun) { context.startActivity(helper.exactAlarmIntent()) }
+                PermissionRow("Exact alarms", permissions.exactAlarms, icon = Icons.Rounded.Alarm, tint = LocalExtras.current.palette.sun) { helper.open(helper.exactAlarmIntent()) }
                 RowDivider(startInset = 66.dp)
-                PermissionRow("Unrestricted battery", permissions.batteryUnrestricted, icon = Icons.Rounded.BatteryChargingFull, tint = LocalExtras.current.palette.sky) { context.startActivity(helper.batteryIntent()) }
+                PermissionRow("Unrestricted battery", permissions.batteryUnrestricted, icon = Icons.Rounded.BatteryChargingFull, tint = LocalExtras.current.palette.sky) { helper.open(helper.batteryIntent()) }
             }
             SectionFooter("Usage access and display over other apps are required for blocking. The others make it more reliable.")
 
@@ -209,6 +219,26 @@ fun SettingsScreen(
             }
             SectionFooter("The goal never blocks anything. Ideas appear on the shield when an app is blocked.")
 
+            SectionHeader("Privacy")
+            GroupedCard {
+                ListRow(
+                    "App lock", leading = { Tile(Icons.Rounded.Fingerprint, LocalExtras.current.palette.peach) },
+                    subtitle = "Ask for your fingerprint, face or screen lock to open Lull, export or delete data. Hides Lull in Recents and screenshots.",
+                    trailing = {
+                        Switch(settings.appLock, { on ->
+                            if (on && !app.stillwater.system.AppLock.canAuthenticate(context)) {
+                                lockMsg = "Set up a screen lock in Android settings first."
+                            } else {
+                                app.stillwater.system.AppLock.authenticate(context, if (on) "Turn on App lock" else "Turn off App lock", null) { ok, err ->
+                                    if (ok) { vm.setAppLock(on); lockMsg = null; haptics.confirm() } else if (err != null) lockMsg = err
+                                }
+                            }
+                        })
+                    },
+                )
+            }
+            SectionFooter(lockMsg ?: "Lull locks again after you leave it for a minute. Your data stays on this phone either way.")
+
             SectionHeader("Appearance")
             GroupedCard {
                 ListRow("Dark mode with the system", leading = { Tile(Icons.Rounded.DarkMode, LocalExtras.current.palette.lilac) }, trailing = { Switch(settings.followSystem, onFollowSystem) })
@@ -223,7 +253,7 @@ fun SettingsScreen(
 
             SectionHeader("Data")
             GroupedCard {
-                ListRow("Export data", leading = { Tile(Icons.Rounded.Download, LocalExtras.current.palette.sky) }, subtitle = "A JSON file of your limits, sessions and screen time. It isn't encrypted, so keep it somewhere private.", chevron = true, onClick = { exportLauncher.launch("lull-export.json") })
+                ListRow("Export data", leading = { Tile(Icons.Rounded.Download, LocalExtras.current.palette.sky) }, subtitle = "A JSON file of your limits, sessions and screen time. It isn't encrypted, so keep it somewhere private.", chevron = true, onClick = { withAuth("Export your data") { exportLauncher.launch("lull-export.json") } })
                 RowDivider(startInset = 66.dp)
                 ListRow("Delete all data", leading = { Tile(Icons.Rounded.DeleteOutline, app.stillwater.ui.theme.Tint(MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.error)) }, destructive = true, enabled = !locked, onClick = { confirmReset = true })
             }
@@ -286,7 +316,7 @@ fun SettingsScreen(
         onDismissRequest = { confirmReset = false },
         title = { Text("Delete all data?") },
         text = { Text("Intentions, sessions, schedules, focus groups and progress are erased and setup starts over. This can't be undone.") },
-        confirmButton = { TextButton(onClick = { confirmReset = false; vm.resetAll(onBack) }) { Text("Delete", color = MaterialTheme.colorScheme.error) } },
+        confirmButton = { TextButton(onClick = { confirmReset = false; withAuth("Delete all data") { vm.resetAll(onBack) } }) { Text("Delete", color = MaterialTheme.colorScheme.error) } },
         dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Cancel") } },
     )
 }

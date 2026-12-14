@@ -1,6 +1,6 @@
 # Threat model
 
-Version 1.0.0 · reviewed 2026-12-14 · method: STRIDE over the components below.
+Version 1.1.0 · reviewed 2026-12-15 · method: STRIDE over the components below.
 Re-run this review when a permission, component, dependency or data type changes.
 
 ## What Lull is, for this model
@@ -60,14 +60,19 @@ High, otherwise Medium for any Medium, else Low.
 | T16 | Denial of service | Android or OEM battery management kills the monitoring service, so blocking stops | `MonitoringService` | Medium | High | High | Foreground service, alarms, boot receiver, optional battery exemption, OEM guide; Home shows "Blocking is off" when it can't work | Manual on emulator; not tested on OEM devices |
 | T17 | Denial of service | User revokes usage access or overlay permission | Blocking | Medium | Medium | Medium | Detected on every resume; Home banner and Screen time empty state explain the fix; no crash | Dynamic D8 |
 | T18 | Elevation of privilege | Another app uses Lull's overlay permission (confused deputy) | `ShieldActivity` | High | Low | Medium | No exported entry point can make Lull draw or launch anything for another app | T1 and T2 tests |
+| T20 | Spoofing | Someone holding the unlocked phone opens Lull, reads the history, exports or deletes it | `MainActivity`, Settings | Medium | Medium | Medium | Opt-in App lock: `BiometricPrompt` with the screen lock as fallback, again for export, delete and turning the lock off; re-locks after 60 s away (elapsed clock) (LULL-SEC-018) | `AppLockPolicyTest`; emulator check |
+| T21 | Information disclosure | Recents thumbnail or a screenshot shows usage data | `MainActivity` | Low | Medium | Medium | `FLAG_SECURE` while App lock is on | Emulator: Recents shows a blank card |
+| T22 | Tampering | Another app's overlay tricks the user into tapping End session or Delete (tapjacking) | `MainActivity`, `ShieldActivity` | Low | Low | Low | Android 12+ blocks untrusted overlays; `filterTouchesWhenObscured` below API 31 (LULL-SEC-017) | Code review |
+| T23 | Denial of service | Android refuses to start the monitoring service from the background, and the app crashes | `BlockingCoordinator` | Medium | Medium | Medium | Guarded start; "Blocking is paused" notification; restart on next open (LULL-SEC-013) | `SourceSecurityTest.foregroundServiceStartsAreGuarded` |
 | T19 | Elevation of privilege | Task hijacking (StrandHogg-style) puts a fake Lull screen in front | `MainActivity` | Low | Low | Low | Lull asks for no credentials or secrets, so a fake screen has little to capture. Accepted (LULL-SEC-012) | n/a |
 
 ## Lost or stolen phone
 
 - **Locked:** Lull shows nothing over the lock screen (T11). Notifications are private (T12).
-- **Unlocked:** whoever holds the phone can open Lull and see the history, or export it. That is
-  the same as any app without its own lock. An app lock (BiometricPrompt) is not implemented, and
-  would only make sense as an opt-in feature. See SECURITY_AUDIT.md, LULL-SEC-008.
+- **Locked:** the Quick Settings tile asks for the unlock before it starts a session or opens Lull (LULL-SEC-014).
+- **Unlocked:** with App lock off, whoever holds the phone can open Lull and read or export the history,
+  as with any app. With App lock on, they need the phone's biometrics or screen lock (T20), and Recents
+  shows nothing (T21).
 
 ## Reverse engineering
 

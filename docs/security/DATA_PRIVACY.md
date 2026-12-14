@@ -1,6 +1,6 @@
 # Data and privacy
 
-This page describes what the code actually does (reviewed 2026-12-14). It is also the basis for a
+This page describes what the code actually does (reviewed 2026-12-14, updated 2026-12-15). It is also the basis for a
 public privacy policy.
 
 ## The short version
@@ -46,6 +46,11 @@ when needed and never saved, except for the packages you chose.
 
 ## Your controls
 
+- **App lock (optional):** Settings > Privacy > App lock asks for your fingerprint, face or screen lock
+  before Lull opens (and again after a minute away), before exporting and before deleting data. While it's
+  on, Lull's screens are hidden in Recents and can't be screenshotted. Lull never sees or stores your
+  biometrics or PIN; Android checks them. App lock protects the screens, not the files: data is stored the
+  same way either way.
 - **Export:** Settings > Data > Export data writes a JSON file through the system file picker. It
   contains your limits, schedules, focus groups, sessions, screen-time totals and progress. It isn't
   encrypted, and the row says so. Lull never exports without your action.

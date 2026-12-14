@@ -44,7 +44,7 @@ class SessionRepository @Inject constructor(
         val now = time.now()
         val s = PresentSession(
             id = UUID.randomUUID().toString(),
-            name = name.ifBlank { "Focus session" },
+            name = app.stillwater.domain.InputLimits.name(name, "Focus session"),
             durationMin = minutes, beastMode = beast, mode = mode, packages = packages.distinct(),
             startedAt = now, goalAt = now + minutes * 60_000L,
         )

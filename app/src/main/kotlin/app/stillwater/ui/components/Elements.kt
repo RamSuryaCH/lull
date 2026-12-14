@@ -24,6 +24,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
@@ -86,7 +90,7 @@ fun WeekStrip(today: LocalDate, markOf: (LocalDate) -> DayMark, modifier: Modifi
                     color = if (mark == DayMark.FUTURE) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface)
                 Box(Modifier.size(26.dp), contentAlignment = Alignment.Center) {
                     when (mark) {
-                        DayMark.DONE -> Box(Modifier.size(26.dp).clip(CircleShape).background(accent), contentAlignment = Alignment.Center) {
+                        DayMark.DONE -> Box(Modifier.size(26.dp).popIn(days.indexOf(d)).clip(CircleShape).background(accent), contentAlignment = Alignment.Center) {
                             Icon(Icons.Rounded.Check, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
                         }
                         DayMark.REST -> Box(Modifier.size(26.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
@@ -136,11 +140,15 @@ fun ShortcutTile(icon: ImageVector, title: String, hint: String, tint: Tint, mod
 
 /** Flat decoration for the focus card: a low sun over two soft hills. Purely decorative. */
 @Composable
-fun FocusArt(color: Color, modifier: Modifier = Modifier) {
+fun FocusArt(color: Color, modifier: Modifier = Modifier, rise: Boolean = false) {
+    // With rise = true the sun comes up from behind the hills once, the way the app icon reads.
+    val reduce = rememberReduceMotion()
+    val up = remember { androidx.compose.animation.core.Animatable(if (rise && !reduce) 0f else 1f) }
+    LaunchedEffect(Unit) { if (rise && !reduce) up.animateTo(1f, androidx.compose.animation.core.tween(1400, easing = androidx.compose.animation.core.LinearOutSlowInEasing)) }
     Canvas(modifier.clearAndSetSemantics { }) {
         val w = size.width; val h = size.height
-        val sun = Offset(w * 0.86f, h * 0.2f)
-        drawCircle(color.copy(alpha = 0.07f), radius = w * 0.24f, center = sun)
+        val sun = Offset(w * 0.86f, h * 0.2f + (1f - up.value) * h * 0.55f)
+        drawCircle(color.copy(alpha = 0.07f * up.value), radius = w * 0.24f, center = sun)
         drawCircle(color.copy(alpha = 0.14f), radius = w * 0.13f, center = sun)
         val back = Path().apply {
             moveTo(0f, h * 0.84f); cubicTo(w * 0.3f, h * 0.7f, w * 0.6f, h * 0.76f, w, h * 0.62f); lineTo(w, h); lineTo(0f, h); close()
@@ -172,30 +180,67 @@ fun TopApps(apps: List<Triple<String, String, Long>>, maxMs: Long, modifier: Mod
 }
 
 /**
- * A pill-shaped choice row: a soft track with the chosen option as a raised white pill.
- * Replaces Material's outlined segmented buttons everywhere.
+ * A pill-shaped choice row: a soft track with the chosen option as a raised white pill that slides
+ * to the new choice. Replaces Material's outlined segmented buttons everywhere.
  */
 @Composable
 fun PillSegments(count: Int, isSelected: (Int) -> Boolean, onSelect: (Int) -> Unit, label: (Int) -> String, modifier: Modifier = Modifier) {
-    Row(
+    val reduce = rememberReduceMotion()
+    val selected = (0 until count).firstOrNull(isSelected) ?: -1
+    androidx.compose.foundation.layout.BoxWithConstraints(
         modifier.fillMaxWidth().clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant).padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        for (i in 0 until count) {
-            val sel = isSelected(i)
-            Box(
-                Modifier.weight(1f).heightIn(min = 42.dp).clip(CircleShape)
-                    .background(if (sel) MaterialTheme.colorScheme.surface else Color.Transparent)
-                    .selectable(sel, role = androidx.compose.ui.semantics.Role.Tab) { onSelect(i) },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    label(i), style = MaterialTheme.typography.titleSmall, maxLines = 1,
-                    color = if (sel) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 6.dp),
+        val gap = 4.dp
+        val segment = (maxWidth - gap * (count - 1)) / count
+        val x by androidx.compose.animation.core.animateDpAsState(
+            (segment + gap) * selected.coerceAtLeast(0),
+            if (reduce) androidx.compose.animation.core.snap() else androidx.compose.animation.core.spring(dampingRatio = 0.82f, stiffness = 520f),
+            label = "pill",
+        )
+        if (selected >= 0) Box(Modifier.offset(x = x).width(segment).height(42.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surface))
+        Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+            for (i in 0 until count) {
+                val sel = i == selected
+                val ink by androidx.compose.animation.animateColorAsState(
+                    if (sel) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant, label = "ink",
                 )
+                Box(
+                    Modifier.weight(1f).heightIn(min = 42.dp).clip(CircleShape)
+                        .selectable(sel, role = androidx.compose.ui.semantics.Role.Tab) { onSelect(i) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(label(i), style = MaterialTheme.typography.titleSmall, maxLines = 1, color = ink, modifier = Modifier.padding(horizontal = 6.dp))
+                }
             }
         }
     }
 }
 
+/** A small flower that blooms open: petals grow and turn into place. Celebrates a finished session. */
+@Composable
+fun BloomBadge(color: Color, modifier: Modifier = Modifier, size: Dp = 40.dp) {
+    val reduce = rememberReduceMotion()
+    val t = remember { androidx.compose.animation.core.Animatable(if (reduce) 1f else 0f) }
+    LaunchedEffect(Unit) { if (!reduce) t.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.55f, stiffness = 180f)) }
+    Canvas(modifier.size(size).clearAndSetSemantics { }) {
+        val p = t.value
+        val r = this.size.minDimension * 0.22f * p.coerceAtLeast(0f)
+        val turn = (1f - p) * 72f
+        for (k in 0 until 5) {
+            val a = Math.toRadians(k * 72.0 - 90.0 + turn)
+            drawCircle(color, radius = r * 0.62f, center = Offset(center.x + (kotlin.math.cos(a) * r * 0.75f).toFloat(), center.y + (kotlin.math.sin(a) * r * 0.75f).toFloat()))
+        }
+        drawCircle(Color.White, radius = r * 0.36f, center = center)
+    }
+}
+
+/** Scales an element in with a little overshoot the first time it appears, staggered by [index]. */
+@Composable
+private fun Modifier.popIn(index: Int): Modifier {
+    val reduce = rememberReduceMotion()
+    val s = remember { androidx.compose.animation.core.Animatable(if (reduce) 1f else 0f) }
+    LaunchedEffect(Unit) {
+        if (!reduce) { kotlinx.coroutines.delay(120L + index * 60L); s.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.5f, stiffness = 420f)) }
+    }
+    return this.graphicsLayer { scaleX = s.value; scaleY = s.value }
+}

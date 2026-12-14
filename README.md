@@ -9,7 +9,7 @@ phone. Every feature is available from first launch.
 
 [![Lull launch video: tap the image to play (21 s)](docs/media/lull-launch.jpg)](docs/media/lull-launch.mp4)
 
-*Launch video (21 s). Tap the image to play it.*
+*Launch video (21 s). Tap the image to play it. Music: Sascha Ende, ende.app (CC BY 4.0).*
 
 <p>
   <img src="docs/screens/1-welcome.png" width="160" alt="Welcome screen">
@@ -147,3 +147,8 @@ depending on whether anything can block.
   the running service settles on time while the screen is on.
 - Tested on an Android emulator (1080x2400). Not yet tested on physical devices, OEM background
   killers, tablets, TalkBack or the dark variant.
+
+## Licence
+
+Lull is licensed under the [Apache License 2.0](LICENSE). Fonts, the launch video's music and the
+third-party agent skills keep their own licences; see [NOTICE](NOTICE).

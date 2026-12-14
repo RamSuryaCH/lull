@@ -36,6 +36,7 @@ The Gradle distribution is pinned by SHA-256.
 | Library | Version | Licence | Purpose |
 |---|---|---|---|
 | AndroidX Core KTX | 1.16.0 | Apache-2.0 | Platform helpers |
+| AndroidX Biometric | 1.4.0 | Apache-2.0 | App lock prompt (added 2026-12-15; merges `USE_BIOMETRIC`, `USE_FINGERPRINT`) |
 | Activity Compose | 1.10.1 | Apache-2.0 | Compose host activity |
 | Lifecycle runtime / ViewModel Compose | 2.9.2 | Apache-2.0 | State and ViewModels |
 | Navigation Compose | 2.9.2 | Apache-2.0 | Screens |

@@ -65,4 +65,21 @@ class SourceSecurityTest {
         val bad = offenders(Regex("""MODE_WORLD_(READABLE|WRITEABLE)|getExternalStorage|Environment\.getExternal|createTempFile"""))
         assertTrue("Insecure file handling in $bad", bad.isEmpty())
     }
+
+    /** LULL-SEC-013: starting the monitoring service from the background must never crash the app. */
+    @Test fun foregroundServiceStartsAreGuarded() {
+        val bad = sources.flatMap { (path, text) ->
+            Regex("""startForegroundService\(""").findAll(text).filterNot { m ->
+                val before = text.substring(maxOf(0, m.range.first - 200), m.range.first)
+                before.contains("try {") || before.contains("runCatching")
+            }.map { path }.toList()
+        }
+        assertTrue("Unguarded startForegroundService in $bad", bad.isEmpty())
+    }
+
+    /** LULL-SEC-015: system settings screens are opened through Permissions.open, which can't crash. */
+    @Test fun settingsIntentsUseTheSafeOpener() {
+        val bad = offenders(Regex("""startActivity\((helper|permissionHelper|permissions)\."""))
+        assertTrue("Direct startActivity of a settings intent in $bad", bad.isEmpty())
+    }
 }

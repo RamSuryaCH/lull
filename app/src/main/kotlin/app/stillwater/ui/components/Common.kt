@@ -306,27 +306,61 @@ fun EmptyState(icon: ImageVector, title: String, body: String, modifier: Modifie
 }
 
 /** A slim determinate bar. [color] defaults to the accent; status colours are passed in explicitly. */
+/**
+ * Animates a 0..1 value toward [target]: on first show it grows from zero, later changes glide.
+ * With system animations off it jumps straight to the value.
+ */
+@Composable
+fun animatedFraction(target: Float, initial: Float = 0f): Float {
+    val reduce = rememberReduceMotion()
+    val clamped = target.coerceIn(0f, 1f)
+    val anim = remember { androidx.compose.animation.core.Animatable(if (reduce) clamped else initial) }
+    LaunchedEffect(clamped, reduce) {
+        if (reduce) anim.snapTo(clamped)
+        else anim.animateTo(clamped, androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 90f))
+    }
+    return anim.value
+}
+
+/** A slim determinate bar. [color] defaults to the accent; status colours are passed in explicitly. */
 @Composable
 fun BarMeter(fraction: Float, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.primary, height: Dp = 6.dp) {
     val track = MaterialTheme.colorScheme.surfaceVariant
+    val shown = animatedFraction(fraction)
     Canvas(modifier.fillMaxWidth().height(height)) {
         drawRoundRect(track, size = size, cornerRadius = CornerRadius(size.height / 2))
-        val w = size.width * fraction.coerceIn(0f, 1f)
-        if (w > 0f) drawRoundRect(color, size = Size(w.coerceAtLeast(size.height), size.height), cornerRadius = CornerRadius(size.height / 2))
+        val w = size.width * shown
+        if (w > 0.5f) drawRoundRect(color, size = Size(w.coerceAtLeast(size.height), size.height), cornerRadius = CornerRadius(size.height / 2))
     }
 }
 
 @Composable
 fun RingMeter(fraction: Float, modifier: Modifier = Modifier, stroke: Dp = 12.dp, color: Color = MaterialTheme.colorScheme.primary, track: Color = MaterialTheme.colorScheme.surfaceVariant, content: @Composable () -> Unit = {}) {
+    val shown = animatedFraction(fraction)
     Box(modifier, contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             val s = stroke.toPx(); val inset = s / 2
             val arc = Size(size.width - s, size.height - s)
             drawArc(track, 0f, 360f, false, Offset(inset, inset), arc, style = Stroke(s))
-            drawArc(color, -90f, 360f * fraction.coerceIn(0f, 1f), false, Offset(inset, inset), arc, style = Stroke(s, cap = StrokeCap.Round))
+            if (shown > 0f) drawArc(color, -90f, 360f * shown, false, Offset(inset, inset), arc, style = Stroke(s, cap = StrokeCap.Round))
         }
         content()
     }
+}
+
+/**
+ * A duration that counts up to its value when it first appears and glides between later values, so a
+ * new total reads as a change rather than a swap. Tabular figures keep the width steady while it runs.
+ */
+@Composable
+fun AnimatedDuration(ms: Long, style: androidx.compose.ui.text.TextStyle, modifier: Modifier = Modifier, color: Color = Color.Unspecified) {
+    val reduce = rememberReduceMotion()
+    val anim = remember { androidx.compose.animation.core.Animatable(if (reduce) ms.toFloat() else 0f) }
+    LaunchedEffect(ms, reduce) {
+        if (reduce) anim.snapTo(ms.toFloat())
+        else anim.animateTo(ms.toFloat(), androidx.compose.animation.core.tween(800, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+    }
+    Text(formatDuration(anim.value.toLong()), modifier, style = style.copy(fontFeatureSettings = "tnum"), color = color)
 }
 
 @Composable

@@ -31,6 +31,7 @@ class Notifier @Inject constructor(
         private const val ID_SESSION = 2
         private const val ID_SCHEDULE = 3
         private const val ID_BLOCKED = 4
+        private const val ID_PAUSED = 5
 
         fun createChannels(context: Context) {
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -84,6 +85,8 @@ class Notifier @Inject constructor(
         post(ID_SCHEDULE, CH_SESSIONS, "$name started", "Scheduled blocking is now on.")
     suspend fun scheduleCompleted(name: String, xp: Int) =
         post(ID_SCHEDULE, CH_SESSIONS, "$name finished", "Focused for $xp min. Scheduled blocking is off.")
+    suspend fun monitoringPaused() =
+        post(ID_PAUSED, CH_ALERTS, "Blocking is paused", "Android stopped Lull from starting in the background. Open Lull to turn blocking back on.")
     suspend fun shieldFallback(appName: String) =
         post(ID_BLOCKED, CH_ALERTS, "$appName is blocked", "Allow display over other apps so Lull can show the shield.")
 }

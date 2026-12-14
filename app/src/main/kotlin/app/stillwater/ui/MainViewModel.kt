@@ -24,11 +24,22 @@ class MainViewModel @Inject constructor(
     private val permissionsHelper: Permissions,
     private val coordinator: BlockingCoordinator,
     private val installedApps: InstalledApps,
+    private val appLock: app.stillwater.system.AppLock,
 ) : ViewModel() {
 
     /** null until DataStore has been read, so the UI never flashes onboarding for a returning user. */
     val settings: StateFlow<Settings?> = settingsStore.settings
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** True while the optional app lock must cover everything. */
+    val locked: StateFlow<Boolean> = kotlinx.coroutines.flow.combine(settingsStore.settings, appLock.locked) { s, l -> s.appLock && l }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    fun onForeground() = appLock.onForeground(settings.value?.appLock == true)
+    fun onBackground() = appLock.onBackground()
+    fun markUnlocked() = appLock.markUnlocked()
+    /** Only reachable when the phone has no screen lock any more (removing one needs its PIN). */
+    fun disableLockWithoutScreenLock() = viewModelScope.launch { settingsStore.setAppLock(false); appLock.markUnlocked() }
 
     private val _permissions = MutableStateFlow(permissionsHelper.state())
     val permissions: StateFlow<PermissionState> = _permissions

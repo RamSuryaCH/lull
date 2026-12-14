@@ -36,6 +36,12 @@ class FocusTileService : TileService() {
     override fun onStartListening() { scope.launch { render() } }
 
     override fun onClick() {
+        // On the lock screen, ask for the unlock first, so nobody holding a locked phone can start a session
+        // or open the app (LULL-SEC-014).
+        if (isLocked) unlockAndRun { handleClick() } else handleClick()
+    }
+
+    private fun handleClick() {
         scope.launch {
             val active = sessions.activeNow()
             if (active != null) { openApp(); return@launch }

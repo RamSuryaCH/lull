@@ -17,7 +17,7 @@ class FocusGroupRepository @Inject constructor(private val dao: FocusGroupDao, p
         val existing = id?.let { dao.byId(it) }
         val g = FocusGroup(
             id = existing?.id ?: UUID.randomUUID().toString(),
-            name = name.trim().ifBlank { "My apps" }, emoji = emoji.ifBlank { "phone" },
+            name = app.stillwater.domain.InputLimits.name(name, "My apps"), emoji = emoji.ifBlank { "phone" },
             packages = packages.distinct(), createdAt = existing?.createdAt ?: time.now(),
         )
         dao.upsert(g)

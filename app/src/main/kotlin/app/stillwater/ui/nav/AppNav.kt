@@ -192,7 +192,7 @@ fun AppNav(vm: MainViewModel, settings: Settings, resumeTick: Int) {
                     composable(Route.SCREEN_TIME) {
                         ScreenTimeScreen(
                             permissions, resumeTick,
-                            onGrantUsage = { context.startActivity(helper.usageAccessIntent()) },
+                            onGrantUsage = { helper.open(helper.usageAccessIntent()) },
                             onMakeIntention = { pkg -> vm.pendingIntention.value = pkg; nav.navigate(Route.HOME) { popUpTo(Route.HOME) { inclusive = true } } },
                         )
                     }

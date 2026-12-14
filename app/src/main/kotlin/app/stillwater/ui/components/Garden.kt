@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -57,6 +59,11 @@ fun FocusGarden(weeks: List<List<GridDay>>, picked: LocalDate?, onPick: (LocalDa
     val now = LocalDate.now()
     val rowH = 72.dp
     val focused = weeks.sumOf { w -> w.count { !it.future && it.minutes > 0 } }
+    // Plants grow in, oldest first, the first time the garden appears. Off with reduced motion.
+    val reduce = rememberReduceMotion()
+    val grow = remember { androidx.compose.animation.core.Animatable(if (reduce) 1f else 0f) }
+    LaunchedEffect(Unit) { if (!reduce) grow.animateTo(1f, androidx.compose.animation.core.tween(1300, easing = androidx.compose.animation.core.LinearEasing)) }
+    val total = (weeks.size * 7).coerceAtLeast(1)
     Canvas(
         modifier.fillMaxWidth().height(rowH * weeks.size)
             .semantics { contentDescription = "Focus garden, last ${weeks.size} weeks. $focused days with focused time. Tap a plant to see its day." }
@@ -78,9 +85,10 @@ fun FocusGarden(weeks: List<List<GridDay>>, picked: LocalDate?, onPick: (LocalDa
             week.forEachIndexed { c, d ->
                 val x = cw * (c + 0.5f)
                 if (d.date == picked) drawCircle(halo, radius = cw * 0.48f, center = Offset(x, groundY - rh * 0.4f))
+                val local = ((grow.value - 0.6f * (r * 7 + c) / total) / 0.4f).coerceIn(0f, 1f)
                 when {
                     d.future -> {}
-                    d.level > 0 -> plant(x, groundY, rh, cw, d.level, stem, leaf, blooms[d.level - 1])
+                    d.level > 0 -> plant(x, groundY, rh, cw, d.level, stem, leaf, blooms[d.level - 1], local)
                     d.rest -> sprout(x, groundY, rh, leaf)
                     else -> drawCircle(seed, radius = 2.5.dp.toPx(), center = Offset(x, groundY - 3.dp.toPx()))
                 }
@@ -90,15 +98,22 @@ fun FocusGarden(weeks: List<List<GridDay>>, picked: LocalDate?, onPick: (LocalDa
     }
 }
 
-private fun DrawScope.plant(x: Float, ground: Float, rh: Float, cw: Float, level: Int, stem: Color, leaf: Color, bloom: Color) {
-    val h = rh * (0.24f + 0.1f * level)
+/** Back-out easing: overshoots a little, then settles. Gives each bloom a small pop. */
+private fun backOut(x: Float): Float { val c1 = 1.70158f; val c3 = c1 + 1f; val t = x - 1f; return 1f + c3 * t * t * t + c1 * t * t }
+
+private fun DrawScope.plant(x: Float, ground: Float, rh: Float, cw: Float, level: Int, stem: Color, leaf: Color, bloom: Color, progress: Float = 1f) {
+    if (progress <= 0f) return
+    val stemT = (progress / 0.65f).coerceIn(0f, 1f).let { 1f - (1f - it) * (1f - it) }
+    val bloomT = if (progress < 0.55f) 0f else backOut(((progress - 0.55f) / 0.45f).coerceIn(0f, 1f))
+    val h = rh * (0.24f + 0.1f * level) * stemT
     val top = Offset(x, ground - h)
     val sw = 2.2.dp.toPx()
     val path = Path().apply { moveTo(x, ground); quadraticTo(x + cw * 0.06f, ground - h * 0.5f, top.x, top.y) }
     drawPath(path, stem, style = Stroke(sw, cap = StrokeCap.Round))
     if (level >= 2) leafAt(Offset(x + 1f, ground - h * 0.38f), cw * 0.16f, -35f, leaf)
     if (level >= 3) leafAt(Offset(x, ground - h * 0.6f), cw * 0.14f, 215f, leaf)
-    val r = (cw * (0.09f + 0.03f * level)).coerceAtMost(rh * 0.15f)
+    val r = (cw * (0.09f + 0.03f * level)).coerceAtMost(rh * 0.15f) * bloomT
+    if (r <= 0f) return
     val petals = 5
     for (i in 0 until petals) {
         val a = Math.toRadians((i * 360.0 / petals) - 90.0)

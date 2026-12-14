@@ -55,6 +55,16 @@ class Permissions @Inject constructor(@ApplicationContext private val context: C
     private fun pkgUri() = Uri.parse("package:${context.packageName}")
     private fun task(i: Intent) = i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
+    /**
+     * Opens a system settings screen without crashing on phones that don't have it (some OEM, Go and TV
+     * builds, LULL-SEC-015). Falls back to Lull's app-info page, then gives up quietly.
+     */
+    fun open(i: Intent) {
+        for (candidate in listOf(i, appDetailsIntent())) {
+            try { context.startActivity(candidate); return } catch (_: android.content.ActivityNotFoundException) { } catch (_: SecurityException) { }
+        }
+    }
+
     fun usageAccessIntent() = task(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, pkgUri()))
     fun overlayIntent() = task(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, pkgUri()))
     fun exactAlarmIntent() = task(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, pkgUri()))

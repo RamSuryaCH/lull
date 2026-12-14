@@ -1,0 +1,25 @@
+Lull
+Copyright 2026 Ram Surya Chelluboyina
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes material from others, under their own licences:
+
+Fonts (SIL Open Font License 1.1, texts in docs/licenses/)
+  - Inter, by The Inter Project Authors
+  - Bricolage Grotesque, by The Bricolage Grotesque Project Authors
+
+Launch video (docs/media/lull-launch.mp4)
+  - Music: "Happy Beats / Business Moves Vol. 12" by Sascha Ende, ende.app (CC BY 4.0,
+    https://creativecommons.org/licenses/by/4.0/)
+  - Sound effects: Kenney, kenney.nl (CC0 1.0)
+
+Agent skills in .agents/skills/ (see docs/THIRD_PARTY_SKILLS.md)
+  - mobile-code-review, sca-audit, secrets-scan: OWASP Secure Agent Playbook contributors
+    (CC BY 4.0); MASVS and MASTG data by the OWASP MAS project (CC BY-SA 4.0)
+  - mobile-owasp-masvs, secure-storage, keystore-keychain, encrypted-databases,
+    privacy-by-design, dependency-scanning, build-time-secrets: Awesome Mobile Security
+    Agent Skills contributors (MIT for code, CC BY 4.0 for documentation)
+
+Android libraries bundled in the app are listed in docs/security/DEPENDENCY_AUDIT.md
+(all Apache-2.0).

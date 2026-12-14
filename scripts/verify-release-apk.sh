@@ -32,6 +32,8 @@ expected="$(printf '%s\n' \
   android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS \
   android.permission.SCHEDULE_EXACT_ALARM \
   android.permission.SYSTEM_ALERT_WINDOW \
+  android.permission.USE_BIOMETRIC \
+  android.permission.USE_FINGERPRINT \
   android.permission.WAKE_LOCK \
   app.lull.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION | sort)"
 check "permissions match the inventory" "[ \"\$perms\" = \"\$expected\" ]"

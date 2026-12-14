@@ -7,7 +7,7 @@ metadata:
 
 # Crypto review (Lull)
 
-Lull has no cryptographic code today (`grep -rn "javax.crypto\|KeyStore\|Cipher\|BiometricPrompt" app/src/main` finds nothing). Any new crypto is a design change: plan it with `android-architect` and `mobile-threat-model` first.
+Lull has no cryptographic code today. `BiometricPrompt` is used only as a UI gate for App lock (`system/AppLock.kt`, LULL-SEC-018), with no keys. Any new crypto is a design change: plan it with `android-architect` and `mobile-threat-model` first.
 
 ## 1. Is it justified?
 
@@ -22,7 +22,7 @@ Write down the threat it defends against and why the app sandbox, file-based enc
 | Libraries | Platform `javax.crypto` with Keystore, or Google Tink. Not deprecated `androidx.security:security-crypto`, not custom schemes. A new library goes through `dependency-security` |
 | Hashing | SHA-256 or better for integrity. Never MD5 or SHA-1 for security. Passwords (if ever) need a slow KDF, but Lull has no passwords |
 | Randomness | `SecureRandom` or the cipher's own IV; never `java.util.Random` or `Math.random()` for security |
-| Biometrics | `BiometricPrompt` with a `CryptoObject` whose key requires user authentication. A UI-only "success" callback is not proof of anything. Handle cancel, lockout and "no biometrics enrolled" |
+| Biometrics | If authentication protects a key or encrypted data, use `BiometricPrompt` with a `CryptoObject` whose Keystore key requires user authentication; the callback alone proves nothing about key use. For a UI gate with no key (Lull's App lock, `system/AppLock.kt`), the system prompt result is the check; say clearly that it doesn't encrypt anything. Handle cancel, lockout and "no screen lock" |
 | Key loss | Plan for key invalidation (new biometrics enrolled, Keystore reset): the data must stay readable or be safely reset, with clear copy |
 
 ## 3. Verify

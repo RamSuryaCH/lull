@@ -66,7 +66,14 @@ class BlockingCoordinator @Inject constructor(
         val needed = s.onboardingDone && permissions.hasUsageAccess() &&
             (active != null || allSchedules.any { it.enabled } || intentions.all().any { it.enabled })
         if (needed) {
-            ContextCompat.startForegroundService(context, Intent(context, MonitoringService::class.java))
+            // Android 12+ refuses foreground-service starts from the background unless the app is exempt
+            // (Android 15 no longer exempts overlay-permission holders without a visible window). That used
+            // to crash here from the midnight worker or an inexact alarm (LULL-SEC-013). Ask the user to
+            // open Lull instead; refresh() runs again on resume and starts the service from the foreground.
+            val started = try {
+                ContextCompat.startForegroundService(context, Intent(context, MonitoringService::class.java)); true
+            } catch (e: IllegalStateException) { false } catch (e: SecurityException) { false }
+            if (!started) notifier.monitoringPaused()
         } else {
             context.stopService(Intent(context, MonitoringService::class.java))
         }

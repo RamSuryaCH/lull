@@ -55,8 +55,22 @@ Figures use tabular numerals. Largest figure 64 sp ExtraBold.
 - App icon: a warm sun over green and cream hills on Lull green; a separate monochrome layer for themed icons.
 
 ## Motion
-Screen changes cross-fade (tabs) or slide on one axis. Press feedback is a quick spring. With system
-animations off, everything is a plain state change.
+Every animation shows a change of state; none loops or decorates. With system animations off
+(`rememberReduceMotion()`), each one becomes an instant change.
+
+| Component | Motion | Why |
+|---|---|---|
+| Screens | Tabs cross-fade; pushed screens slide on one axis | Where you are |
+| Buttons | 3% shrink while pressed (spring) | The press registered |
+| `BarMeter`, `RingMeter` | Grow from zero on first show, glide to new values (critically damped spring) | Read the amount as an amount |
+| `AnimatedDuration` | Screen-time totals count up (800 ms) and glide when the day changes | The number is new |
+| Focus card length | The figure rolls up or down when 15/25/45/60 changes | Shows the direction of change |
+| `PillSegments` | The white selection slides to the chosen option (spring, slight settle) | Continuity between choices |
+| `WeekStrip` | Kept-day checks pop in one after another (overshoot spring) | Small reward for kept days |
+| `FocusGarden` | Plants grow oldest first, stems then blooms with a small pop (1.3 s) | The garden "grows" with your history |
+| `BloomBadge` | A flower blooms open on the "Focused for …" card | Peak moment after a finished session |
+| `FocusArt(rise = true)` | The sun rises behind the hills on welcome and the lock screen | Echoes the app icon |
+| Block screen | Still | One quick decision, nothing to distract |
 
 ## Accessibility
 Contrast is unit-tested. Text scales with the system; the tab bar stops scaling labels at 115%. Colour is

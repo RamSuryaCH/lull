@@ -2,7 +2,7 @@
 
 Source of truth: `app/src/main/AndroidManifest.xml`. `ManifestSecurityTest.permissionsMatchTheInventory`
 fails if the manifest and this list drift apart, and `scripts/verify-release-apk.sh` checks the
-merged list in the built APK. Reviewed 2026-12-14.
+merged list in the built APK. Reviewed 2026-12-14; updated 2026-12-15 for App lock.
 
 ## Declared by Lull
 
@@ -23,6 +23,8 @@ merged list in the built APK. Reviewed 2026-12-14.
 |---|---|---|
 | `WAKE_LOCK` | WorkManager | Keeps the CPU awake while the midnight job runs |
 | `ACCESS_NETWORK_STATE` | WorkManager | Lets WorkManager evaluate network constraints. It reads connectivity status only and cannot send or receive data. Lull sets no network constraints |
+| `USE_BIOMETRIC` | AndroidX Biometric | Normal permission (no prompt). Lets the optional App lock show `BiometricPrompt` (LULL-SEC-018). Unused while App lock is off |
+| `USE_FINGERPRINT` | AndroidX Biometric | Deprecated normal permission the library declares for Android 8 and 9 fingerprint support |
 | `app.lull.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | AndroidX Core | A signature permission AndroidX creates to keep dynamically registered receivers private to the app |
 
 ## Not requested, on purpose
@@ -33,7 +35,6 @@ merged list in the built APK. Reviewed 2026-12-14.
 | `QUERY_ALL_PACKAGES` | The app picker only needs apps with a launcher icon, declared with a narrow `<queries>` entry (launcher, home, camera) |
 | Accessibility service | Usage statistics are enough to detect the foreground app. An accessibility service could read screen content, which Lull doesn't need |
 | Device admin, VPN, location, contacts, camera, microphone, storage | No feature uses them. The data export goes through the system file picker, which grants access to one file the user picks |
-| Biometric | No app lock exists yet (SECURITY_AUDIT.md, LULL-SEC-008) |
 
 ## Components and what can reach them
 

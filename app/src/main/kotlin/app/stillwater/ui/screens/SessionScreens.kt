@@ -122,7 +122,7 @@ fun SessionSetupScreen(apps: List<InstalledApp>, onBack: () -> Unit, onStarted: 
             }
             GroupedCard {
                 TextField(
-                    name, { name = it }, singleLine = true, placeholder = { Text("Name (optional)") }, modifier = Modifier.fillMaxWidth(),
+                    name, { name = it.take(app.stillwater.domain.InputLimits.NAME_MAX) }, singleLine = true, placeholder = { Text("Name (optional)") }, modifier = Modifier.fillMaxWidth(),
                     colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent, focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent),
                 )
             }
