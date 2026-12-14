@@ -21,6 +21,12 @@ class ContrastTest {
             text("label on $bgName", p.label, bg); text("label2 on $bgName", p.label2, bg)
         }
         text("label3 on raised", p.label3, p.raised); text("label3 on base", p.label3, p.base)
+        // Disabled buttons and rows show label3 on the fill colour
+        text("label3 on fill (disabled)", p.label3, p.fill)
+        // Tinted chips and tiles put their content colour, unfaded, on their own container
+        for ((tintName, t) in listOf("sky" to p.sky, "peach" to p.peach, "lilac" to p.lilac, "sun" to p.sun)) {
+            text("$tintName content on container", t.content, t.container)
+        }
         text("accent text on raised", p.accent, p.raised); text("accent text on base", p.accent, p.base)
         text("onAccent on accent", p.onAccent, p.accent)
         text("onAccentContainer", p.onAccentContainer, p.accentContainer)

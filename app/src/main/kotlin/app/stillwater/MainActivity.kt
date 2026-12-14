@@ -59,10 +59,12 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
             }
             StillwaterTheme(followSystem = follow) {
                 CompositionLocalProvider(LocalInstalledApps provides installedApps) {
-                    Surface(Modifier.fillMaxSize(), color = if (s != null && !s.onboardingDone) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.background) {
+                    // Always the page colour and its ink. Onboarding paints its own green cover behind the status bar
+                    // (a green Surface here made every uncoloured text white, unreadable on later steps).
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) {
                         if (s != null && s.appLock && locked) {
                             app.stillwater.ui.screens.LockScreen(onUnlocked = vm::markUnlocked, onLockUnavailable = { vm.disableLockWithoutScreenLock() })
-                        } else if (s != null) Box(Modifier.statusBarsPadding()) { AppNav(vm, s, resumeTick) }
+                        } else if (s != null) Box(if (s.onboardingDone) Modifier.statusBarsPadding() else Modifier) { AppNav(vm, s, resumeTick) }
                     }
                 }
             }

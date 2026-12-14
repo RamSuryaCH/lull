@@ -73,7 +73,14 @@ Every animation shows a change of state; none loops or decorates. With system an
 | Block screen | Still | One quick decision, nothing to distract |
 
 ## Accessibility
-Contrast is unit-tested. Text scales with the system; the tab bar stops scaling labels at 115%. Colour is
+Contrast is unit-tested (`ContrastTest`) and measured on screen (`scripts/contrast-audit.py`). Rules that keep
+text from blending into its background:
+- Text that sets no colour inherits it from the nearest `Surface`. Keep the app's root `Surface` on
+  `background`/`onBackground`; draw a coloured cover inside the screen instead of tinting the root, or every
+  uncoloured title on the next screen turns `onPrimary` white on paper.
+- Disabled text and buttons use `label3`, not a faded `onSurface` (Material's default is 38% alpha, about 2.5:1).
+- Do not fade text with alpha below 0.85. Tint content sits on its container at full strength.
+- `outline` is for boundaries and decoration, never text. Secondary text uses `onSurfaceVariant`. Text scales with the system; the tab bar stops scaling labels at 115%. Colour is
 never the only signal. Rows are at least 56 dp and buttons 58 dp. The selectable pills (focus length, app
 groups, `+5 min` chips) are 40 dp tall, below the 48 dp target: an open item for `accessibility-review`.
 

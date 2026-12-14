@@ -144,7 +144,7 @@ fun OnboardingScreen(
                         Spacer(Modifier.height(72.dp))
                         Text("Lull", Modifier.fillMaxWidth(), style = MaterialTheme.typography.displayMedium.copy(fontSize = 96.sp, lineHeight = 96.sp, letterSpacing = (-4).sp), color = onBrand)
                         Text("Take your time back from the apps that take it.", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, color = onBrand.copy(alpha = 0.9f))
-                        Text("Free. No account, no ads, no internet.", Modifier.fillMaxWidth().padding(top = 4.dp), style = MaterialTheme.typography.bodyLarge, color = onBrand.copy(alpha = 0.75f))
+                        Text("Free. No account, no ads, no internet.", Modifier.fillMaxWidth().padding(top = 4.dp), style = MaterialTheme.typography.bodyLarge, color = onBrand.copy(alpha = 0.85f))
                     }
                     Step.USAGE -> Permission(
                         Icons.Outlined.BarChart, "Allow usage access",

@@ -77,7 +77,7 @@ fun LockScreen(onUnlocked: () -> Unit, onLockUnavailable: () -> Unit) {
                 colors = ButtonDefaults.buttonColors(containerColor = ink, contentColor = brand),
             ) { Text(if (available) "Unlock" else "Turn off App lock and open", style = MaterialTheme.typography.labelLarge) }
             if (!available) TextButton(onClick = {}, enabled = false, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                Text("Removing a screen lock needs its PIN, so only the owner can get here.", color = ink.copy(alpha = 0.7f), style = MaterialTheme.typography.bodySmall)
+                Text("Removing a screen lock needs its PIN, so only the owner can get here.", color = ink.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall)
             }
         }
     }

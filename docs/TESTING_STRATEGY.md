@@ -15,6 +15,7 @@ Counts below are the number of `@Test` methods per file on 2026-12-15. The last 
 | Compose interaction (emulator) | Hold-to-end timing and regret window, pressable semantics | `HoldToEndButtonTest.kt`, `PressableTest.kt` | same |
 | Release APK checks | Not debuggable, permissions, backup, exported components, signature | `scripts/verify-release-apk.sh` | after `:app:assembleRelease` |
 | Dependency scan | No known advisories in runtime packages and build plugins | `scripts/osv-check.py` | see `AGENTS.md` |
+| On-screen contrast (emulator) | Measured WCAG ratio of every visible text node on the current screen (FAIL below 3:1, WARN below 4.5:1); catches inherited colours and alpha that the palette test cannot see | `scripts/contrast-audit.py` | `python3 scripts/contrast-audit.py <label> --out /tmp/ca` on each screen, light and dark, with animations off |
 | Manual on emulator | Visual result, permission denial and revocation, lock screen, reboot | `docs/security/SECURITY_AUDIT.md` (D1 to D10), `visual-regression-testing` | by hand |
 
 | File | Tests |

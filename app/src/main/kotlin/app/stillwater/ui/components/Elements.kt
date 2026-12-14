@@ -87,7 +87,7 @@ fun WeekStrip(today: LocalDate, markOf: (LocalDate) -> DayMark, modifier: Modifi
                 Text(d.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()).take(3), style = MaterialTheme.typography.labelSmall,
                     color = if (isToday) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
                 Text("${d.dayOfMonth}", style = MaterialTheme.typography.titleSmall.copy(fontFeatureSettings = "tnum"),
-                    color = if (mark == DayMark.FUTURE) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface)
+                    color = if (mark == DayMark.FUTURE) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
                 Box(Modifier.size(26.dp), contentAlignment = Alignment.Center) {
                     when (mark) {
                         DayMark.DONE -> Box(Modifier.size(26.dp).popIn(days.indexOf(d)).clip(CircleShape).background(accent), contentAlignment = Alignment.Center) {
@@ -134,7 +134,7 @@ fun ShortcutTile(icon: ImageVector, title: String, hint: String, tint: Tint, mod
         }
         Spacer(Modifier.height(10.dp))
         Text(title, style = MaterialTheme.typography.titleMedium, color = tint.content, maxLines = 1)
-        Text(hint, style = MaterialTheme.typography.bodySmall, color = tint.content.copy(alpha = 0.8f), maxLines = 2)
+        Text(hint, style = MaterialTheme.typography.bodySmall, color = tint.content, maxLines = 2)
     }
 }
 

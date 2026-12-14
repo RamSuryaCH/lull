@@ -152,7 +152,7 @@ fun ListRow(
         Column(Modifier.weight(1f)) {
             Text(
                 title, style = MaterialTheme.typography.bodyLarge,
-                color = when { destructive -> MaterialTheme.colorScheme.error; !enabled -> MaterialTheme.colorScheme.outline; else -> MaterialTheme.colorScheme.onSurface },
+                color = when { destructive -> MaterialTheme.colorScheme.error; !enabled -> LocalExtras.current.label3; else -> MaterialTheme.colorScheme.onSurface },
             )
             if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -183,7 +183,7 @@ private fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier, en
         onClick = onClick, enabled = enabled, interactionSource = source,
         modifier = modifier.fillMaxWidth().height(height).graphicsLayer { scaleX = scale; scaleY = scale },
         shape = CircleShape, elevation = null,
-        colors = ButtonDefaults.buttonColors(containerColor = shown, contentColor = content, disabledContainerColor = shown, disabledContentColor = MaterialTheme.colorScheme.outline),
+        colors = ButtonDefaults.buttonColors(containerColor = shown, contentColor = content, disabledContainerColor = shown, disabledContentColor = LocalExtras.current.label3),
     ) { Text(text, style = MaterialTheme.typography.labelLarge) }
 }
 
@@ -287,7 +287,10 @@ fun SheetHeader(title: String, onCancel: () -> Unit, actionLabel: String?, onAct
     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp).heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
         TextButton(onClick = onCancel) { Text(cancelLabel, style = MaterialTheme.typography.bodyLarge) }
         Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, maxLines = 1)
-        if (actionLabel != null) TextButton(onClick = onAction, enabled = actionEnabled) {
+        if (actionLabel != null) TextButton(
+            onClick = onAction, enabled = actionEnabled,
+            colors = ButtonDefaults.textButtonColors(disabledContentColor = LocalExtras.current.label3),
+        ) {
             Text(actionLabel, style = MaterialTheme.typography.titleMedium)
         } else Spacer(Modifier.width(64.dp))
     }

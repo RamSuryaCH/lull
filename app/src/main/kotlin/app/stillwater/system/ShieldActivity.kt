@@ -214,12 +214,12 @@ private fun ShieldScreen(
             )
             if (d.type == ShieldType.INTENTION_OPENS) {
                 Spacer(Modifier.height(4.dp))
-                Text("${d.opens} of ${d.limit} opens today", style = MaterialTheme.typography.bodyMedium, color = ink.copy(alpha = 0.7f))
+                Text("${d.opens} of ${d.limit} opens today", style = MaterialTheme.typography.bodyMedium, color = ink.copy(alpha = 0.85f))
             }
             if (d.type != ShieldType.PAUSE && d.endsAt > 0 && remaining > 0) {
                 Spacer(Modifier.height(16.dp))
                 Text(formatClock(remaining), style = MaterialTheme.typography.displayMedium, color = ink)
-                Text("until it unblocks", style = MaterialTheme.typography.bodyMedium, color = ink.copy(alpha = 0.7f))
+                Text("until it unblocks", style = MaterialTheme.typography.bodyMedium, color = ink.copy(alpha = 0.85f))
             }
             if (idea != null) {
                 Spacer(Modifier.height(20.dp))
@@ -232,7 +232,7 @@ private fun ShieldScreen(
             if (d.type == ShieldType.PAUSE) {
                 OnBrandButton("Not now", onHome)
                 TextButton(onClick = onContinue, enabled = pauseLeft <= 0, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                    Text(if (pauseLeft > 0) "Open anyway in $pauseLeft" else "Open anyway", color = ink.copy(alpha = if (pauseLeft > 0) 0.6f else 1f))
+                    Text(if (pauseLeft > 0) "Open anyway in $pauseLeft" else "Open anyway", color = ink.copy(alpha = if (pauseLeft > 0) 0.85f else 1f))
                 }
             } else {
                 OnBrandButton("Go to home screen", onHome)

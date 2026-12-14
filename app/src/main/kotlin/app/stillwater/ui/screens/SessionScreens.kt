@@ -249,7 +249,7 @@ fun ActiveSessionScreen(onBack: () -> Unit, onNew: () -> Unit, vm: SessionViewMo
                 }
                 if (s.beastMode) {
                     app.stillwater.ui.components.Pill("Beast Mode · can't be ended early", extras.warningContainer, extras.onWarningContainer)
-                    TextButton(onClick = { confirmEmergency = true }, enabled = emergencyAvailable) { Text(if (emergencyAvailable) "Use emergency exit" else "Emergency exit used this week") }
+                    TextButton(onClick = { confirmEmergency = true }, enabled = emergencyAvailable, colors = androidx.compose.material3.ButtonDefaults.textButtonColors(disabledContentColor = LocalExtras.current.label3)) { Text(if (emergencyAvailable) "Use emergency exit" else "Emergency exit used this week") }
                 } else {
                     HoldToEndButton("Hold to end session", Modifier.fillMaxWidth()) {
                         vm.giveUp { ok -> haptics.confirm(); if (!ok) message = "This session can't be ended." }
