@@ -1,9 +1,13 @@
 package app.stillwater.domain
 
 enum class BlockMode { BLOCK_LIST, ALLOW_LIST }
-enum class IntentionType { OPENS, TIME }
+/**
+ * OPENS: opens per day. TIME: minutes per day. TIMED_OPENS: a number of opens per day, each lasting a set
+ * number of minutes; Lull asks before every open and covers the app when the minutes run out.
+ */
+enum class IntentionType { OPENS, TIME, TIMED_OPENS }
 enum class SessionState { ACTIVE, COMPLETED, GAVE_UP }
-enum class ShieldType { SESSION, SCHEDULE, INTENTION_OPENS, INTENTION_TIME, PAUSE }
+enum class ShieldType { SESSION, SCHEDULE, INTENTION_OPENS, INTENTION_TIME, PAUSE, INTENTION_ASK }
 
 /** A raw usage event, decoupled from android.app.usage so logic is unit-testable. */
 data class UsageEv(val pkg: String, val cls: String?, val type: Int, val time: Long) {
@@ -27,6 +31,10 @@ data class IntentionStatus(
     val usedMsToday: Long,
     val enabled: Boolean,
     val pauseSeconds: Int = 0,
+    /** TIMED_OPENS only: how long each open lasts. */
+    val minutesPerOpen: Int = 0,
+    /** TIMED_OPENS only: when the current open ends (0 = none started). */
+    val openUntil: Long = 0L,
 )
 
 sealed interface ShieldDecision {

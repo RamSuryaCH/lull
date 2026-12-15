@@ -43,7 +43,9 @@ object Loosening {
     fun intention(
         oldType: IntentionType, oldLimit: Int, oldPause: Int, oldEnabled: Boolean,
         newType: IntentionType, newLimit: Int, newPause: Int, newEnabled: Boolean,
-    ): Boolean = (oldEnabled && !newEnabled) || oldType != newType || newLimit > oldLimit || newPause < oldPause
+        oldMinutesPerOpen: Int = 0, newMinutesPerOpen: Int = 0,
+    ): Boolean = (oldEnabled && !newEnabled) || oldType != newType || newLimit > oldLimit || newPause < oldPause ||
+        newMinutesPerOpen > oldMinutesPerOpen
 }
 
 /**

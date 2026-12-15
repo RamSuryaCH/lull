@@ -27,7 +27,7 @@ object AppModule {
     @Provides @Singleton
     fun database(@ApplicationContext c: Context): StillwaterDatabase =
         Room.databaseBuilder(c, StillwaterDatabase::class.java, "stillwater.db")
-            .addMigrations(app.stillwater.data.db.MIGRATION_1_2)
+            .addMigrations(app.stillwater.data.db.MIGRATION_1_2, app.stillwater.data.db.MIGRATION_2_3)
             .build()
 
     @Provides fun intentionDao(db: StillwaterDatabase): IntentionDao = db.intentions()

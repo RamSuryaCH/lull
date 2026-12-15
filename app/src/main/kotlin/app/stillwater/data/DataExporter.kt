@@ -25,7 +25,7 @@ class DataExporter @Inject constructor(
             put("dailyGoalMinutes", st.dailyGoalMinutes)
             put("intentions", JSONArray().also { a -> db.intentions().getAll().forEach {
                 a.put(JSONObject().put("package", it.packageName).put("app", it.appName).put("type", it.type.name)
-                    .put("limit", it.limitValue).put("pauseSeconds", it.pauseSeconds).put("streak", it.streak).put("enabled", it.enabled))
+                    .put("limit", it.limitValue).put("pauseSeconds", it.pauseSeconds).put("minutesPerOpen", it.minutesPerOpen).put("streak", it.streak).put("enabled", it.enabled))
             } })
             put("schedules", JSONArray().also { a -> db.schedules().getAll().forEach {
                 a.put(JSONObject().put("name", it.name).put("startMin", it.startMin).put("endMin", it.endMin)

@@ -54,7 +54,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.stillwater.MainActivity
 import app.stillwater.data.prefs.Settings
 import app.stillwater.data.prefs.SettingsStore
+import app.stillwater.data.repo.IntentionRepository
 import app.stillwater.data.repo.SessionRepository
+import androidx.lifecycle.lifecycleScope
 import app.stillwater.data.usage.InstalledApps
 import app.stillwater.domain.PauseGate
 import app.stillwater.domain.ShieldType
@@ -82,6 +84,7 @@ class ShieldActivity : ComponentActivity() {
     @Inject lateinit var settings: SettingsStore
     @Inject lateinit var coordinator: BlockingCoordinator
     @Inject lateinit var gate: PauseGate
+    @Inject lateinit var intentions: IntentionRepository
 
     private var data by mutableStateOf(ShieldData("", ShieldType.SESSION, "", 0L, 0, 0, 0))
 
@@ -110,6 +113,7 @@ class ShieldActivity : ComponentActivity() {
                             finishAndRemoveTask()
                         },
                         onContinue = ::continueToApp,
+                        onStartOpen = ::startTimedOpen,
                         onEndSession = { sessions.giveUp().also { if (it) coordinator.requestRefresh() } },
                         isBeast = { sessions.activeNow()?.beastMode == true },
                     )
@@ -132,6 +136,8 @@ class ShieldActivity : ComponentActivity() {
         opens = i.getIntExtra(EXTRA_OPENS, 0),
         limit = i.getIntExtra(EXTRA_LIMIT, 0),
         pauseSeconds = i.getIntExtra(EXTRA_PAUSE, 0),
+        minutesPerOpen = i.getIntExtra(EXTRA_MINUTES, 0),
+        timeUp = i.getBooleanExtra(EXTRA_TIME_UP, false),
     )
 
     private fun goHome() {
@@ -148,6 +154,17 @@ class ShieldActivity : ComponentActivity() {
         finishAndRemoveTask()
     }
 
+    /** Count one timed open and let the app through for its minutes. If none are left, say so instead. */
+    private fun startTimedOpen() {
+        val pkg = data.pkg
+        lifecycleScope.launch {
+            if (intentions.startOpen(pkg) == null) { data = data.copy(opens = maxOf(data.opens, data.limit), timeUp = false); return@launch }
+            window.decorView.performHapticFeedback(if (android.os.Build.VERSION.SDK_INT >= 30) android.view.HapticFeedbackConstants.CONFIRM else android.view.HapticFeedbackConstants.VIRTUAL_KEY)
+            packageManager.getLaunchIntentForPackage(pkg)?.let { startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            finishAndRemoveTask()
+        }
+    }
+
     companion object {
         const val EXTRA_PKG = "pkg"
         const val EXTRA_TYPE = "type"
@@ -156,16 +173,19 @@ class ShieldActivity : ComponentActivity() {
         const val EXTRA_OPENS = "opens"
         const val EXTRA_LIMIT = "limit"
         const val EXTRA_PAUSE = "pause"
+        const val EXTRA_MINUTES = "minutes"
+        const val EXTRA_TIME_UP = "time_up"
     }
 }
 
 data class ShieldData(
     val pkg: String, val type: ShieldType, val label: String, val endsAt: Long, val opens: Int, val limit: Int, val pauseSeconds: Int,
+    val minutesPerOpen: Int = 0, val timeUp: Boolean = false,
 )
 
 @Composable
 private fun ShieldScreen(
-    d: ShieldData, appName: String, idea: String?, onHome: () -> Unit, onOpenApp: () -> Unit, onContinue: () -> Unit,
+    d: ShieldData, appName: String, idea: String?, onHome: () -> Unit, onOpenApp: () -> Unit, onContinue: () -> Unit, onStartOpen: () -> Unit,
     onEndSession: suspend () -> Boolean, isBeast: suspend () -> Boolean,
 ) {
     val extras = LocalExtras.current
@@ -176,7 +196,9 @@ private fun ShieldScreen(
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(d) { beast = d.type == ShieldType.SESSION && isBeast(); pauseLeft = d.pauseSeconds }
-    LaunchedEffect(d.type, d.pauseSeconds, d.pkg) { if (d.type == ShieldType.PAUSE) while (pauseLeft > 0) { delay(1_000); pauseLeft-- } }
+    val ask = d.type == ShieldType.INTENTION_ASK
+    val opensLeft = app.stillwater.domain.TimedOpens.opensLeft(d.limit, d.opens)
+    LaunchedEffect(d.type, d.pauseSeconds, d.pkg) { if (d.type == ShieldType.PAUSE || ask) while (pauseLeft > 0) { delay(1_000); pauseLeft-- } }
     LaunchedEffect(d.endsAt) {
         while (true) { remaining = if (d.endsAt > 0) (d.endsAt - System.currentTimeMillis()) / 1000 else 0; delay(500) }
     }
@@ -195,6 +217,7 @@ private fun ShieldScreen(
             Text(
                 when (d.type) {
                     ShieldType.PAUSE -> "Open $appName?"
+                    ShieldType.INTENTION_ASK -> when { opensLeft == 0 -> "No opens left today"; d.timeUp -> "Time's up"; else -> "Open $appName?" }
                     ShieldType.INTENTION_OPENS, ShieldType.INTENTION_TIME -> "Daily limit reached"
                     else -> "$appName is blocked"
                 },
@@ -209,10 +232,14 @@ private fun ShieldScreen(
                     ShieldType.SCHEDULE -> "The ${d.label} schedule is on."
                     ShieldType.INTENTION_OPENS -> "No more than ${d.limit} opens a day. You've reached it."
                     ShieldType.INTENTION_TIME -> "No more than ${d.limit} minutes a day. You've reached it."
+                    ShieldType.INTENTION_ASK -> when {
+                        d.timeUp -> "Your ${app.stillwater.domain.TimedOpens.minutesText(d.minutesPerOpen)} with $appName ${if (d.minutesPerOpen == 1) "is" else "are"} over."
+                        else -> "You chose no more than ${d.limit} open${if (d.limit == 1) "" else "s"} a day, ${app.stillwater.domain.TimedOpens.minutesText(d.minutesPerOpen)} each."
+                    }
                 },
                 style = MaterialTheme.typography.bodyLarge, color = ink.copy(alpha = 0.85f),
             )
-            if (d.type == ShieldType.INTENTION_OPENS) {
+            if (d.type == ShieldType.INTENTION_OPENS || ask) {
                 Spacer(Modifier.height(4.dp))
                 Text("${d.opens} of ${d.limit} opens today", style = MaterialTheme.typography.bodyMedium, color = ink.copy(alpha = 0.85f))
             }
@@ -234,6 +261,14 @@ private fun ShieldScreen(
                 TextButton(onClick = onContinue, enabled = pauseLeft <= 0, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                     Text(if (pauseLeft > 0) "Open anyway in $pauseLeft" else "Open anyway", color = ink.copy(alpha = if (pauseLeft > 0) 0.85f else 1f))
                 }
+            } else if (ask) {
+                OnBrandButton(if (opensLeft == 0) "Go to home screen" else "Not now", onHome)
+                if (opensLeft > 0) TextButton(onClick = onStartOpen, enabled = pauseLeft <= 0, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                    Text(
+                        if (pauseLeft > 0) "Open for ${d.minutesPerOpen} min in $pauseLeft" else "Open for ${d.minutesPerOpen} min",
+                        color = ink.copy(alpha = if (pauseLeft > 0) 0.85f else 1f),
+                    )
+                } else TextButton(onClick = onOpenApp, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("Change limit", color = ink) }
             } else {
                 OnBrandButton("Go to home screen", onHome)
                 if (d.type == ShieldType.SESSION && !beast) TextButton(onClick = { confirmEnd = true }, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("End session", color = ink) }

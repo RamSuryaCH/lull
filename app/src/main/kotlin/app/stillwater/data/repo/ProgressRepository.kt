@@ -90,7 +90,7 @@ class ProgressRepository @Inject constructor(
         var successes = 0
         for (i in existing) {
             val ok = when (i.type) {
-                IntentionType.OPENS -> (intentions.day(i.id, day.toString())?.opens ?: 0) <= i.limitValue
+                IntentionType.OPENS, IntentionType.TIMED_OPENS -> (intentions.day(i.id, day.toString())?.opens ?: 0) <= i.limitValue
                 IntentionType.TIME -> usage.usedMs(i.packageName, day) <= i.limitValue * 60_000L
             }
             val streak = if (ok) i.streak + 1 else 0

@@ -21,8 +21,8 @@ android {
         applicationId = "app.lull"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.1"
+        versionCode = 4
+        versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -53,6 +53,8 @@ android {
     buildFeatures { compose = true; buildConfig = true }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
     testOptions { unitTests.isReturnDefaultValues = true }
+    // Exported Room schemas, so MigrationTest can build each old version of the database
+    sourceSets { getByName("androidTest").assets.srcDir("$projectDir/schemas") }
     lint { abortOnError = false }
 }
 

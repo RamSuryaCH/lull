@@ -127,10 +127,15 @@ class MonitoringService : Service() {
         if (current in exemptNow) return
 
         val rules = RuleBuilder.rulesAt(now, activeSession, scheduleList, time.zone)
-        val status = statusFor(current, now, forceFresh = current in result.opened)
-        val decision = BlockPolicy.decide(current, exemptNow, rules, status)
+        var status = statusFor(current, now, forceFresh = current in result.opened)
+        var decision = BlockPolicy.decide(current, exemptNow, rules, status, now)
+        if (decision is ShieldDecision.Block && decision.type == ShieldType.INTENTION_ASK && statusPkg == current && statusAt != now) {
+            // The person may have just started an open from the shield; never cover the app on a stale cache.
+            status = statusFor(current, now, forceFresh = true)
+            decision = BlockPolicy.decide(current, exemptNow, rules, status, now)
+        }
         if (decision is ShieldDecision.Block) showShield(current, decision, status, now)
-        else if (status != null && status.enabled && gate.needsPause(current, status.pauseSeconds, now)) {
+        else if (status != null && status.enabled && status.type != IntentionType.TIMED_OPENS && gate.needsPause(current, status.pauseSeconds, now)) {
             // Shown on every visit until the user has chosen to continue (then allowed for a few minutes).
             if (!(current == lastShieldPkg && now - lastShieldAt < 2_500)) {
                 lastShieldPkg = current; lastShieldAt = now
@@ -155,12 +160,13 @@ class MonitoringService : Service() {
 
         when (d.type) {
             ShieldType.SESSION -> sessions.noteBlocked()
-            ShieldType.INTENTION_OPENS, ShieldType.INTENTION_TIME -> intentions.recordBlock(pkg)
+            ShieldType.INTENTION_OPENS, ShieldType.INTENTION_TIME, ShieldType.INTENTION_ASK -> intentions.recordBlock(pkg)
             ShieldType.SCHEDULE, ShieldType.PAUSE -> Unit
         }
         statusValue = null // opens/blocks changed
 
-        launchShield(pkg, d.type, d.label, d.endsAt, status, 0)
+        // Timed opens show their own pause (the "Open" button counts down) instead of a separate screen.
+        launchShield(pkg, d.type, d.label, d.endsAt, status, if (d.type == ShieldType.INTENTION_ASK) status?.pauseSeconds ?: 0 else 0)
     }
 
     private suspend fun launchShield(pkg: String, type: ShieldType, label: String, endsAt: Long, status: IntentionStatus?, pauseSeconds: Int) {
@@ -177,6 +183,8 @@ class MonitoringService : Service() {
             .putExtra(ShieldActivity.EXTRA_OPENS, status?.opensToday ?: 0)
             .putExtra(ShieldActivity.EXTRA_LIMIT, status?.limit ?: 0)
             .putExtra(ShieldActivity.EXTRA_PAUSE, pauseSeconds)
+            .putExtra(ShieldActivity.EXTRA_MINUTES, status?.minutesPerOpen ?: 0)
+            .putExtra(ShieldActivity.EXTRA_TIME_UP, status != null && app.stillwater.domain.TimedOpens.justEnded(status.openUntil, time.now()))
         runCatching { startActivity(i) }.onFailure { notifier.shieldFallback(installed.label(pkg)) }
     }
 }

@@ -30,11 +30,13 @@ import kotlinx.coroutines.launch
 
 data class IntentionRow(val intention: AppIntention, val opens: Int, val usedMs: Long) {
     val fraction: Float get() = when (intention.type) {
-        IntentionType.OPENS -> opens.toFloat() / intention.limitValue
+        IntentionType.OPENS, IntentionType.TIMED_OPENS -> opens.toFloat() / intention.limitValue
         IntentionType.TIME -> usedMs.toFloat() / (intention.limitValue * 60_000f)
     }
     val exceeded get() = when (intention.type) {
         IntentionType.OPENS -> opens > intention.limitValue
+        // Timed opens can't be exceeded (Lull asks before each one); using them all is shown as a full bar.
+        IntentionType.TIMED_OPENS -> false
         IntentionType.TIME -> usedMs >= intention.limitValue * 60_000L
     }
 }
@@ -104,8 +106,8 @@ class HomeViewModel @Inject constructor(
     fun clearNotice() { notice.value = null }
     private fun lockedNotice() { notice.value = "Your commitment lock is on, so rules can be tightened but not loosened or removed yet." }
 
-    fun addIntention(pkg: String, name: String, type: IntentionType, limit: Int, pauseSeconds: Int) = viewModelScope.launch {
-        if (intentions.add(pkg, name, type, limit, pauseSeconds) == null) lockedNotice()
+    fun addIntention(pkg: String, name: String, type: IntentionType, limit: Int, pauseSeconds: Int, minutesPerOpen: Int = 0) = viewModelScope.launch {
+        if (intentions.add(pkg, name, type, limit, pauseSeconds, minutesPerOpen) == null) lockedNotice()
         coordinator.refresh()
     }
 

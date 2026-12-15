@@ -1,5 +1,6 @@
 package app.stillwater.data.db
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -13,7 +14,7 @@ data class AppIntention(
     val packageName: String,
     val appName: String,
     val type: IntentionType,
-    /** Opens per day (OPENS) or minutes per day (TIME). */
+    /** Opens per day (OPENS, TIMED_OPENS) or minutes per day (TIME). */
     val limitValue: Int,
     val enabled: Boolean = true,
     val streak: Int = 0,
@@ -21,6 +22,8 @@ data class AppIntention(
     val createdAt: Long,
     /** Seconds of mindful pause shown before the app opens. 0 = off. */
     val pauseSeconds: Int = 0,
+    /** TIMED_OPENS: minutes each open lasts. 0 for the other types. */
+    @ColumnInfo(defaultValue = "0") val minutesPerOpen: Int = 0,
 )
 
 /** A named, reusable set of apps ("Social", "Work distractions") used by sessions and schedules. */
@@ -40,6 +43,8 @@ data class IntentionDay(
     val date: String,
     val opens: Int = 0,
     val blocks: Int = 0,
+    /** TIMED_OPENS: end of the open the person last started today, epoch ms. 0 = none. */
+    @ColumnInfo(defaultValue = "0") val openUntil: Long = 0,
 )
 
 @Entity(tableName = "present_sessions", indices = [Index("state")])

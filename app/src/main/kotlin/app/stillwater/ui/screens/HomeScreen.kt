@@ -86,6 +86,7 @@ import app.stillwater.data.db.AppIntention
 import app.stillwater.data.usage.InstalledApp
 import app.stillwater.domain.IntentionProgress
 import app.stillwater.domain.IntentionType
+import app.stillwater.domain.TimedOpens
 import app.stillwater.system.PermissionState
 import app.stillwater.ui.components.AppIcon
 import app.stillwater.ui.components.BarMeter
@@ -269,13 +270,13 @@ fun HomeScreen(
     NoticeDialog(notice, vm::clearNotice)
     if (adding) IntentionSheet(
         apps = apps, existing = null, initialPkg = prefill, takenPackages = s.intentions.map { it.intention.packageName }.toSet(),
-        onSave = { pkg, name, type, limit, pause -> vm.addIntention(pkg, name, type, limit, pause); adding = false; prefill = null },
+        onSave = { pkg, name, type, limit, pause, minutes -> vm.addIntention(pkg, name, type, limit, pause, minutes); adding = false; prefill = null },
         onDelete = null, onDismiss = { adding = false; prefill = null },
     )
     editing?.let { cur ->
         IntentionSheet(
             apps = apps, existing = cur, takenPackages = emptySet(),
-            onSave = { _, _, type, limit, pause -> vm.updateIntention(cur.copy(type = type, limitValue = limit, pauseSeconds = pause)); editing = null },
+            onSave = { _, _, type, limit, pause, minutes -> vm.updateIntention(cur.copy(type = type, limitValue = limit, pauseSeconds = pause, minutesPerOpen = minutes)); editing = null },
             onDelete = { vm.deleteIntention(cur); editing = null }, onDismiss = { editing = null },
         )
     }
@@ -404,7 +405,7 @@ private fun IntentionRowView(row: IntentionRow, onClick: () -> Unit) {
     Column(Modifier.pressable(onClick = onClick)) {
         ListRow(
             title = i.appName,
-            subtitle = IntentionProgress.label(i.type, i.limitValue, row.opens, row.usedMs) + if (i.pauseSeconds > 0) " · ${i.pauseSeconds}s pause" else "",
+            subtitle = IntentionProgress.label(i.type, i.limitValue, row.opens, row.usedMs, i.minutesPerOpen) + if (i.pauseSeconds > 0) " · ${i.pauseSeconds}s pause" else "",
             leading = { AppIcon(i.packageName, 40.dp) },
             trailing = if (row.exceeded) ({ Icon(Icons.Outlined.WarningAmber, "Limit reached", tint = MaterialTheme.colorScheme.error) }) else null,
             chevron = true,
@@ -420,14 +421,16 @@ private fun IntentionSheet(
     existing: AppIntention?,
     initialPkg: String? = null,
     takenPackages: Set<String>,
-    onSave: (pkg: String, name: String, type: IntentionType, limit: Int, pauseSeconds: Int) -> Unit,
+    onSave: (pkg: String, name: String, type: IntentionType, limit: Int, pauseSeconds: Int, minutesPerOpen: Int) -> Unit,
     onDelete: (() -> Unit)?,
     onDismiss: () -> Unit,
 ) {
     var pkg by remember { mutableStateOf(existing?.packageName ?: initialPkg) }
     var name by remember { mutableStateOf(existing?.appName ?: apps.firstOrNull { it.pkg == initialPkg }?.label.orEmpty()) }
-    var type by remember { mutableStateOf(existing?.type ?: IntentionType.OPENS) }
-    var limit by remember { mutableFloatStateOf((existing?.limitValue ?: 5).toFloat()) }
+    // New intentions start as timed opens: "5 opens a day, 10 minutes each", asked before every open.
+    var type by remember { mutableStateOf(existing?.type ?: IntentionType.TIMED_OPENS) }
+    var limit by remember { mutableFloatStateOf((existing?.limitValue ?: TimedOpens.DEFAULT_OPENS).toFloat()) }
+    var minutes by remember { mutableFloatStateOf((existing?.minutesPerOpen?.takeIf { it > 0 } ?: TimedOpens.DEFAULT_MINUTES).toFloat()) }
     var pause by remember { mutableIntStateOf(existing?.pauseSeconds ?: 0) }
     var picking by remember { mutableStateOf(false) }
 
@@ -446,7 +449,7 @@ private fun IntentionSheet(
             SheetHeader(
                 title = if (existing == null) "New intention" else "Edit intention", onCancel = onDismiss,
                 actionLabel = if (existing == null) "Add" else "Save", actionEnabled = pkg != null,
-                onAction = { pkg?.let { onSave(it, name, type, limit.toInt(), pause) } },
+                onAction = { pkg?.let { onSave(it, name, type, limit.toInt(), pause, if (type == IntentionType.TIMED_OPENS) minutes.toInt() else 0) } },
             )
             Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 GroupedCard {
@@ -459,18 +462,38 @@ private fun IntentionSheet(
                 GroupedCard {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         run {
-                val opts = listOf(IntentionType.OPENS to "Opens", IntentionType.TIME to "Time")
-                PillSegments(opts.size, { i -> val (t, label) = opts[i]; type == t }, { i -> val (t, label) = opts[i]; if (type != t) limit = if (t == IntentionType.TIME) 30f else 5f; type = t }, { i -> val (t, label) = opts[i]; label })
-            }
+                            val opts = listOf(IntentionType.TIMED_OPENS to "Both", IntentionType.OPENS to "Opens", IntentionType.TIME to "Time")
+                            PillSegments(
+                                opts.size, { i -> type == opts[i].first },
+                                { i -> val t = opts[i].first; if (type != t) limit = if (t == IntentionType.TIME) 30f else TimedOpens.DEFAULT_OPENS.toFloat(); type = t },
+                                { i -> opts[i].second },
+                            )
+                        }
                         val v = limit.toInt()
                         Text(
-                            if (type == IntentionType.OPENS) "$v open${if (v == 1) "" else "s"} a day" else "${formatMinutes(v)} a day",
+                            when (type) {
+                                IntentionType.TIME -> "${formatMinutes(v)} a day"
+                                else -> "$v open${if (v == 1) "" else "s"} a day"
+                            },
                             style = MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings = "tnum"),
                         )
-                        Slider(value = limit, onValueChange = { limit = it }, valueRange = if (type == IntentionType.OPENS) 1f..30f else 5f..240f, steps = if (type == IntentionType.OPENS) 28 else 46)
+                        Slider(
+                            value = limit, onValueChange = { limit = it },
+                            valueRange = if (type == IntentionType.TIME) 5f..240f else 1f..TimedOpens.OPENS_MAX.toFloat(),
+                            steps = if (type == IntentionType.TIME) 46 else TimedOpens.OPENS_MAX - 2,
+                            colors = noTicks(),
+                        )
+                        if (type == IntentionType.TIMED_OPENS) {
+                            val m = minutes.toInt()
+                            Text("${TimedOpens.minutesText(m)} each time", style = MaterialTheme.typography.headlineSmall.copy(fontFeatureSettings = "tnum"))
+                            Slider(value = minutes, onValueChange = { minutes = it }, valueRange = 1f..TimedOpens.MINUTES_MAX.toFloat(), steps = TimedOpens.MINUTES_MAX - 2, colors = noTicks())
+                        }
                     }
                 }
-                SectionFooter("When you pass the limit, Lull covers the app until midnight.")
+                SectionFooter(
+                    if (type == IntentionType.TIMED_OPENS) "Lull asks before each open. When the ${TimedOpens.minutesText(minutes.toInt())} ${if (minutes.toInt() == 1) "is" else "are"} up, it covers the app. Opens reset at midnight."
+                    else "When you pass the limit, Lull covers the app until midnight.",
+                )
                 GroupedCard {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text("Pause before opening", style = MaterialTheme.typography.bodyLarge)
@@ -486,6 +509,13 @@ private fun IntentionSheet(
         }
     }
 }
+
+/** Sliders here snap to whole numbers shown in the headline above, so a row of tick dots adds only noise. */
+@Composable
+private fun noTicks() = androidx.compose.material3.SliderDefaults.colors(
+    activeTickColor = androidx.compose.ui.graphics.Color.Transparent,
+    inactiveTickColor = androidx.compose.ui.graphics.Color.Transparent,
+)
 
 internal fun lockLabel(until: Long): String =
     java.time.Instant.ofEpochMilli(until).atZone(java.time.ZoneId.systemDefault())

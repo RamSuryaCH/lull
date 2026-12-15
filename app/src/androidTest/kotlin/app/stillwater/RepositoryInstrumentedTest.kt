@@ -182,4 +182,40 @@ class RepositoryInstrumentedTest {
         assertTrue(sessions.start("b3", 30, true, BlockMode.BLOCK_LIST, listOf("a")) is StartResult.Started)
         assertTrue(sessions.emergencyExit())                                           // a week later the pass is back
     }
+
+    @Test fun timedOpenCountsOnlyWhenStartedAndEndsOnTime() = runBlocking {
+        intentions.add("p.k", "App", IntentionType.TIMED_OPENS, 2, minutesPerOpen = 10)!!
+        intentions.recordOpen("p.k")                                                   // coming to the front is not an open
+        assertEquals(0, intentions.statusFor("p.k")!!.opensToday)
+        val until = intentions.startOpen("p.k")!!
+        assertEquals(clock.now.get() + 10 * 60_000L, until)
+        assertEquals(until, intentions.startOpen("p.k"))                               // tapping again inside the window is free
+        assertEquals(1, intentions.statusFor("p.k")!!.opensToday)
+        clock.now.addAndGet(10 * 60_000L)                                              // the window ends
+        assertNotNull(intentions.startOpen("p.k"))                                     // second open
+        clock.now.addAndGet(10 * 60_000L)
+        assertNull(intentions.startOpen("p.k"))                                        // none left today
+        val s = intentions.statusFor("p.k")!!
+        assertEquals(2, s.opensToday); assertEquals(10, s.minutesPerOpen)
+    }
+
+    @Test fun timedOpenValuesAreClampedAndLockRefusesLongerOpens() = runBlocking {
+        val i = intentions.add("p.k", "App", IntentionType.TIMED_OPENS, 99, minutesPerOpen = 500)!!
+        assertEquals(30, i.limitValue); assertEquals(60, i.minutesPerOpen)
+        intentions.update(i.copy(minutesPerOpen = 10))
+        store.extendLock(clock.now.get(), 24 * 3_600_000L)
+        assertFalse(intentions.update(db.intentions().byPackage("p.k")!!.copy(minutesPerOpen = 20)))  // longer opens refused
+        assertTrue(intentions.update(db.intentions().byPackage("p.k")!!.copy(minutesPerOpen = 5)))    // shorter allowed
+        assertEquals(0, intentions.add("o.p", "Other", IntentionType.TIME, 30)!!.minutesPerOpen)     // other types store 0
+    }
+
+    @Test fun anOpenStartedBeforeMidnightRunsIntoTheNextDay() = runBlocking {
+        val midnight = time.startOfDay(time.today().plusDays(1))
+        clock.now.set(midnight - 2 * 60_000L)
+        intentions.add("p.k", "App", IntentionType.TIMED_OPENS, 1, minutesPerOpen = 10)
+        val until = intentions.startOpen("p.k")!!
+        clock.now.set(midnight + 60_000L)
+        assertEquals(until, intentions.statusFor("p.k")!!.openUntil)
+        assertEquals(0, intentions.statusFor("p.k")!!.opensToday)                      // the new day's count starts fresh
+    }
 }

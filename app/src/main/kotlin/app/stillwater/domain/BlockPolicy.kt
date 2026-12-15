@@ -7,6 +7,7 @@ object BlockPolicy {
         exempt: Set<String>,
         rules: List<BlockRule>,
         intention: IntentionStatus?,
+        now: Long = 0L,
     ): ShieldDecision {
         if (pkg in exempt) return ShieldDecision.Allow
         // Sessions (explicit user commitment) take priority over intentions.
@@ -23,6 +24,9 @@ object BlockPolicy {
                     return ShieldDecision.Block(ShieldType.INTENTION_OPENS, "${intention.limit}")
                 IntentionType.TIME -> if (intention.usedMsToday >= intention.limit * 60_000L)
                     return ShieldDecision.Block(ShieldType.INTENTION_TIME, "${intention.limit}")
+                // Allowed only inside an open the person chose; otherwise ask (or say none are left).
+                IntentionType.TIMED_OPENS -> if (!TimedOpens.isOpen(intention.openUntil, intention.minutesPerOpen, now))
+                    return ShieldDecision.Block(ShieldType.INTENTION_ASK, "${intention.limit}")
             }
         }
         return ShieldDecision.Allow

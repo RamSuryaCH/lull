@@ -23,7 +23,7 @@ There is no server and no network path.
 
 | Package | Responsibility | Depends on |
 |---|---|---|
-| `domain/` | Pure Kotlin rules: `BlockPolicy`, `ForegroundTracker`, `UsageAggregator`, `StreakEngine`, `ScheduleWindow`, `Insights`, `ClockGuard`, `Commitment`, `FocusGrid`, `IntentionProgress`, `PauseGate`, `UsageHistoryRules`, `Xp` | stdlib, `java.time` |
+| `domain/` | Pure Kotlin rules: `BlockPolicy`, `ForegroundTracker`, `UsageAggregator`, `StreakEngine`, `ScheduleWindow`, `Insights`, `ClockGuard`, `Commitment`, `FocusGrid`, `IntentionProgress`, `TimedOpens`, `PauseGate`, `UsageHistoryRules`, `Xp` | stdlib, `java.time` |
 | `data/db` | Room entities, DAOs, migrations (`StillwaterDatabase`, version 2, schemas in `app/schemas/`) | Room |
 | `data/repo` | `IntentionRepository`, `SessionRepository`, `ScheduleRepository`, `ProgressRepository`, `FocusGroupRepository`, `RuleBuilder` | `data/db`, `domain` |
 | `data/usage` | `UsageRepository` (live usage), `UsageHistoryRepository` (saved daily totals), `InstalledApps` | Android framework |

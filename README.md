@@ -34,6 +34,7 @@ browser or file manager the first time. Lull is not on the Play Store yet.
 | Focus sessions | Block-list or allow-list, a countdown ring, +5 / +15 / +30 minutes while running, hold to end, history |
 | Beast Mode | A session that can't be ended early. One emergency exit per rolling week |
 | App limits | Per-app daily cap on opens or minutes. Past the cap, the app is covered until midnight |
+| Timed opens | "No more than 5 opens a day, 10 minutes each." Lull asks before every open, counts it only when you choose to open, and covers the app when the minutes are up. Coming back within the minutes is free |
 | Mindful pause | Optional 5, 10 or 15 second breathing screen before a limited app opens. "Open anyway" lets it through for 5 minutes |
 | Block screen | A calm full-screen card with the time left and your own "Instead of scrolling" ideas |
 | Schedules | Named windows on chosen weekdays, including overnight. Starters: Wind down, Calm morning, Work focus, Family dinner, Movement break, Weekend reset |
@@ -139,7 +140,7 @@ depending on whether anything can block.
   delete a limit or end a normal session. Beast Mode is the strict option, but Android lets the
   user revoke permissions or uninstall at any time.
 - **Time limits** use Android's usage events, so they follow whatever the system reports.
-- **Opens** are counted when an app comes forward after being away for more than 10 seconds.
+- **Opens** are counted when an app comes forward after being away for more than 10 seconds. Timed opens are counted only when you tap "Open for N min" on the shield.
 - **Screen-time history** starts when Lull is installed, plus the roughly one week Android keeps.
   Lull saves each day's total as it sees it, so older days fill in over time.
 - **Clock changes** made while the phone is powered off cannot be detected.

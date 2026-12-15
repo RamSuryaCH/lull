@@ -11,7 +11,7 @@ Counts below are the number of `@Test` methods per file on 2026-12-15. The last 
 | Domain unit tests (JVM) | Blocking rules, streaks, schedules, clock-change handling, commitment lock, usage history rules, the focus grid | `app/src/test/kotlin/app/stillwater/domain/` | `./gradlew :app:testDebugUnitTest` |
 | Security guardrails (JVM) | Manifest, backup rules, permissions, exported components, no logging, network, WebView or dynamic SQL, immutable PendingIntents, pinned Gradle wrapper | `app/src/test/kotlin/app/stillwater/security/` | same |
 | Theme (JVM) | Contrast of every text and background pair in both palettes | `app/src/test/kotlin/app/stillwater/ui/ContrastTest.kt` | same |
-| Repository and persistence (emulator) | Sessions, schedules, focus groups, limits, commitment lock, DataStore cleanup, against a real Room database and DataStore | `app/src/androidTest/kotlin/app/stillwater/RepositoryInstrumentedTest.kt` | `./gradlew :app:connectedDebugAndroidTest` |
+| Repository and persistence (emulator) | Sessions, schedules, focus groups, limits, timed opens, commitment lock, Room migrations 1 to 3, DataStore cleanup, against a real Room database and DataStore | `app/src/androidTest/kotlin/app/stillwater/RepositoryInstrumentedTest.kt` | `./gradlew :app:connectedDebugAndroidTest` |
 | Compose interaction (emulator) | Hold-to-end timing and regret window, pressable semantics | `HoldToEndButtonTest.kt`, `PressableTest.kt` | same |
 | Release APK checks | Not debuggable, permissions, backup, exported components, signature | `scripts/verify-release-apk.sh` | after `:app:assembleRelease` |
 | Dependency scan | No known advisories in runtime packages and build plugins | `scripts/osv-check.py` | see `AGENTS.md` |
@@ -23,7 +23,9 @@ Counts below are the number of `@Test` methods per file on 2026-12-15. The last 
 | `DomainTest.kt` | 32 |
 | `CommitmentTest.kt` | 19 |
 | `UsageHistoryRulesTest.kt` | 12 |
-| `RepositoryInstrumentedTest.kt` | 12 |
+| `RepositoryInstrumentedTest.kt` | 15 |
+| `TimedOpensTest.kt` (`TimedOpensTest`, `TimedOpensTextTest`) | 11 |
+| `MigrationTest.kt` | 2 |
 | `ClockGuardTest.kt` | 8 |
 | `NewFeaturesTest.kt` | 8 |
 | `IntentionProgressTest.kt` | 7 |
@@ -52,7 +54,6 @@ from the number of files.
 | Gap | Why it matters | Plan |
 |---|---|---|
 | ViewModel tests | ViewModels combine many flows; regressions show only on device | Add tests with fakes and Turbine for `HomeViewModel` and `ScreenTimeViewModel` first |
-| Room migration test | Version 1 to 2 is untested in code | `MigrationTestHelper` against `app/schemas/` |
 | Screen-level Compose tests | Only two components are tested | Cover onboarding and session setup flows |
 | Screenshot tests | Visual regressions are caught by hand | Decide on Roborazzi or Paparazzi (`visual-regression-testing`) |
 | Permission-state UI tests | Revocation is tested by hand | Test the mapping from `PermissionState` to UI state on the JVM |
